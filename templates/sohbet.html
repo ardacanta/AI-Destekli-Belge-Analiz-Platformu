@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohbet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        /* Aktif sohbet rengi koyu gri ve sol tarafı belirgin bir mor */
+        .active-chat { background-color: #374151; border-left: 4px solid #9333ea; }
+        .tab-active { border-bottom-color: #a855f7; color: #c084fc; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-900 h-screen flex flex-col font-sans overflow-hidden text-gray-200">
+
+    <header class="bg-purple-800 text-white shadow-lg p-4 flex justify-between items-center border-b border-purple-900">
+        <div class="font-bold text-xl"><i class="fa-solid fa-robot mr-2 text-purple-300"></i>Sohbet</div>
+        <a href="/index" class="hover:text-purple-300 transition"><i class="fa-solid fa-arrow-left mr-1"></i> Panele Dön</a>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        
+        <div class="w-1/3 bg-gray-900 border-r border-gray-700 flex flex-col">
+            <div class="p-4 border-b border-gray-700 bg-gray-800">
+                <input id="kullaniciAraInput" onkeyup="kullaniciAra()" type="text" placeholder="Öğrenci ara..." 
+                       class="w-full bg-gray-700 text-gray-200 placeholder-gray-400 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 border border-gray-600">
+            </div>
+            
+            <div id="kisiListesi" class="flex-1 overflow-y-auto no-scrollbar bg-gray-900">
+                <p class="text-center text-gray-500 mt-10 text-sm italic">Sohbet etmek için bir öğrenci aratın...</p>
+            </div>
+        </div>
+
+        <div class="w-2/3 flex flex-col bg-gray-800 relative">
+            
+            <div id="sohbetBaslikAlani" class="p-4 bg-gray-800 border-b border-gray-700 flex items-center shadow-sm hidden">
+                <img id="aktifProfilResmi" src="/static/default_user.png" class="w-10 h-10 rounded-full mr-3 object-cover border border-purple-500">
+                <div>
+                    <h2 id="aktifSohbetBaslik" class="font-bold text-gray-100">Sohbet Seçin</h2>
+                    <p class="text-xs text-purple-400 font-semibold flex items-center"><span class="w-2 h-2 rounded-full bg-green-500 mr-1 animate-pulse"></span>Aktif Sohbet</p>
+                </div>
+            </div>
+
+            <div id="sohbetAlani" class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                <div class="flex h-full items-center justify-center text-gray-500 flex-col text-center">
+                    <i class="fa-regular fa-comments text-6xl mb-4 text-purple-700 opacity-50"></i>
+                    <p>Mesajlaşmaya başlamak için bir kullanıcı seçin.</p>
+                </div>
+            </div>
+
+            <div id="inputAlani" class="p-4 bg-gray-800 border-t border-gray-700 flex items-center hidden">
+                <button onclick="paylasimModaliniAc()" class="text-gray-400 hover:text-purple-400 transition p-2 rounded-full hover:bg-gray-700 mr-2">
+                    <i class="fa-solid fa-paperclip text-xl"></i>
+                </button>
+                
+                <input id="mesajKutusu" type="text" placeholder="Mesajınızı yazın..." 
+                       class="flex-1 bg-gray-700 text-white placeholder-gray-400 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 border border-gray-600">
+                
+                <button onclick="mesajGonder('text')" class="bg-purple-600 hover:bg-purple-700 text-white rounded-full w-10 h-10 flex items-center justify-center ml-2 transition shadow-lg shadow-purple-900/50">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paylasimModal" class="hidden fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center backdrop-blur-sm">
+        <div class="bg-gray-800 border border-gray-700 rounded-xl shadow-2xl w-full max-w-xl overflow-hidden transform transition-all">
+            <div class="bg-purple-800 p-4 flex justify-between items-center text-white">
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-folder-open mr-2"></i> Kütüphanenden Paylaş</h3>
+                <button onclick="paylasimModaliniKapat()" class="text-purple-200 hover:text-white text-xl font-bold transition">&times;</button>
+            </div>
+
+            <div class="flex border-b border-gray-700 bg-gray-800/50">
+                <button onclick="sekmeDegistir('tab-ozet')" id="btn-tab-ozet" class="flex-1 py-3 text-center border-b-2 border-transparent text-gray-400 text-sm font-semibold transition hover:text-gray-200 tab-active">
+                    <i class="fa-solid fa-bolt text-yellow-500 mr-1"></i> Özetlerim
+                </button>
+                <button onclick="sekmeDegistir('tab-pdf')" id="btn-tab-pdf" class="flex-1 py-3 text-center border-b-2 border-transparent text-gray-400 text-sm font-semibold transition hover:text-gray-200">
+                    <i class="fa-solid fa-file-pdf text-red-400 mr-1"></i> PDF'lerim
+                </button>
+                <button onclick="sekmeDegistir('tab-sinav')" id="btn-tab-sinav" class="flex-1 py-3 text-center border-b-2 border-transparent text-gray-400 text-sm font-semibold transition hover:text-gray-200">
+                    <i class="fa-solid fa-square-poll-horizontal text-blue-400 mr-1"></i> Sınavlarım
+                </button>
+            </div>
+
+            <div class="p-4 h-64 overflow-y-auto space-y-2 bg-gray-900 no-scrollbar">
+                
+                <div id="tab-ozet" class="tab-content space-y-2">
+                    {% if k_ozetler %}
+                        {% for o in k_ozetler %}
+                        <div class="flex justify-between items-center p-3 border border-gray-700 rounded-lg bg-gray-800 hover:bg-gray-750 transition">
+                            <span class="text-gray-200 truncate max-w-[340px] text-sm"><i class="fa-solid fa-bolt mr-2 text-yellow-500"></i> {{ o[1] }}</span>
+                            <button onclick="mesajGonder('ozet', '{{ o[0] }}', '{{ o[1] }}')" class="bg-purple-600 text-white px-3 py-1 rounded text-xs hover:bg-purple-500 transition shadow">Gönder</button>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-500 text-xs italic text-center py-4">Henüz bir ders özetiniz bulunmuyor.</p>
+                    {% endif %}
+                </div>
+
+                <div id="tab-pdf" class="tab-content hidden space-y-2">
+                    {% if k_pdfler %}
+                        {% for p in k_pdfler %}
+                        <div class="flex justify-between items-center p-3 border border-gray-700 rounded-lg bg-gray-800 hover:bg-gray-750 transition">
+                            <span class="text-gray-200 truncate max-w-[340px] text-sm"><i class="fa-solid fa-file-pdf mr-2 text-red-400"></i> {{ p[1] }}</span>
+                            <button onclick="mesajGonder('pdf', '{{ p[0] }}', '{{ p[1] }}')" class="bg-purple-600 text-white px-3 py-1 rounded text-xs hover:bg-purple-500 transition shadow">Gönder</button>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-500 text-xs italic text-center py-4">Henüz yüklenmiş bir PDF'iniz bulunmuyor.</p>
+                    {% endif %}
+                </div>
+
+                <div id="tab-sinav" class="tab-content hidden space-y-2">
+                    {% if k_sinavlar %}
+                        {% for s in k_sinavlar %}
+                        <div class="flex justify-between items-center p-3 border border-gray-700 rounded-lg bg-gray-800 hover:bg-gray-750 transition">
+                            <span class="text-gray-200 truncate max-w-[340px] text-sm"><i class="fa-solid fa-square-poll-horizontal mr-2 text-blue-400"></i> {{ s[1] }}</span>
+                            <button onclick="mesajGonder('sinav', '{{ s[0] }}', '{{ s[1] }}')" class="bg-purple-600 text-white px-3 py-1 rounded text-xs hover:bg-purple-500 transition shadow">Gönder</button>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-500 text-xs italic text-center py-4">Henüz biten bir sınav kaydınız bulunmuyor.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let aktifSohbetId = null;
+        const benimId = Number("{{ user[0] if user else 0 }}");
+
+        // 🔥 MODAL SEKME GEÇİŞ MOTORU
+        function sekmeDegistir(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id^="btn-tab-"]').forEach(el => el.classList.remove('tab-active'));
+            
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+        }
+
+        async function kullaniciAra() {
+            const q = document.getElementById('kullaniciAraInput').value.trim();
+            const liste = document.getElementById('kisiListesi');
+            
+            if (q.length < 1) {
+                liste.innerHTML = '<p class="text-center text-gray-500 mt-10 text-sm italic">Sohbet etmek için bir öğrenci aratın...</p>';
+                return;
+            }
+
+            const res = await fetch(`/kullanici-ara?q=${q}`);
+            const kullanicilar = await res.json();
+            
+            liste.innerHTML = '';
+            kullanicilar.forEach(k => {
+                liste.innerHTML += `
+                    <div onclick="sohbetiAc(${k.id}, '${k.ad_soyad}', '${k.profil_resmi}')" 
+                         id="user-item-${k.id}"
+                         class="flex items-center p-4 border-b border-gray-800 hover:bg-gray-800 cursor-pointer transition group">
+                        <img src="/static/${k.profil_resmi}" class="w-12 h-12 rounded-full object-cover mr-4 border border-gray-700 group-hover:border-purple-500 transition" onerror="this.src='https://ui-avatars.com/api/?name=${k.ad_soyad}&background=6b21a8&color=fff'">
+                        <div class="flex-1">
+                            <h3 class="font-bold text-gray-200">${k.ad_soyad}</h3>
+                            <p class="text-xs text-gray-500 group-hover:text-purple-400 transition">Sohbeti başlatmak için tıkla</p>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        async function sohbetiAc(id, adSoyad, profilResmi) {
+            aktifSohbetId = id;
+            
+            document.getElementById('sohbetBaslikAlani').classList.remove('hidden');
+            document.getElementById('inputAlani').classList.remove('hidden');
+            document.getElementById('aktifSohbetBaslik').innerText = adSoyad;
+            document.getElementById('aktifProfilResmi').src = `/static/${profilResmi}`;
+            
+            document.querySelectorAll('#kisiListesi > div').forEach(el => el.classList.remove('active-chat'));
+            const currentItem = document.getElementById(`user-item-${id}`);
+            if(currentItem) currentItem.classList.add('active-chat');
+
+            const res = await fetch(`/mesajlari-getir/${id}`);
+            const veri = await res.json();
+            
+            const sohbetAlani = document.getElementById('sohbetAlani');
+            sohbetAlani.innerHTML = '';
+            
+            if (veri.status === 'ok') {
+                veri.mesajlar.forEach(m => {
+                    const bendenMi = (Number(m[1]) === benimId);
+                    
+                    let icerikMetni = m[3];
+                    // Eğer veritabanından gelen mesaj bir paylaşımsa kart formatına dönüştürüyoruz
+                    if (m[4] && m[4] !== 'text') {
+                        icerikMetni = interaktifKartUret(m[4], m[5], m[3]);
+                    }
+                    
+                    ekranaMesajEkle(icerikMetni, bendenMi);
+                });
+                enAltaKaydir();
+            }
+        }
+
+       // 🔥 İNTERAKTİF PAYLAŞIM KARTLARI TEMPLATE YANSITICI (YÖNLENDİRMELER DÜZELTİLDİ)
+        function interaktifKartUret(tip, refId, baslik) {
+            let ikon = "fa-file-signature text-purple-400";
+            let butonMetni = "Detayı Gör";
+            let onclickAction = `window.location.href='#'`;
+
+            if (tip === 'ozet') {
+                ikon = "fa-bolt text-yellow-500";
+                butonMetni = "Özeti Aç";
+                onclickAction = `window.location.href='/ozet-det/${refId}'`;
+            } else if (tip === 'pdf') {
+                ikon = "fa-file-pdf text-red-400";
+                butonMetni = "İndir / Görüntüle";
+                // 🔥 YENİ: PDF'i doğrudan uploads klasöründen yeni sekmede açar
+                onclickAction = `window.open('/uploads/${baslik}', '_blank')`; 
+            } else if (tip === 'sinav') {
+                ikon = "fa-square-poll-horizontal text-blue-400";
+                butonMetni = "Sınava Gir";
+                // 🔥 YENİ: Doğrudan o dökümanın id'si ile sınav başlatma ekranına atar
+                onclickAction = `window.location.href='/sinav-baslat?icerik_id=${refId}'`;
+            }
+
+            return `
+                <div class="bg-gray-800 border border-purple-500/40 rounded-xl p-3 min-w-[220px] text-left shadow-md my-1">
+                    <div class="flex items-center space-x-2.5 mb-2">
+                        <div class="p-1.5 bg-gray-900 rounded-lg">
+                            <i class="fa-solid ${ikon} text-lg"></i>
+                        </div>
+                        <div class="truncate flex-1">
+                            <p class="text-[9px] text-purple-400 font-bold uppercase tracking-wider">${tip} Paylaşımı</p>
+                            <h4 class="text-xs font-bold text-gray-200 truncate">${baslik}</h4>
+                        </div>
+                    </div>
+                    <button onclick="${onclickAction}" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-1 rounded text-[11px] transition shadow-inner flex items-center justify-center">
+                        <span>${butonMetni}</span> <i class="fa-solid fa-up-right-from-square text-[8px] ml-1.5"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        async function mesajGonder(tip = 'text', paylasimId = null, paylasimBaslik = null) {
+            const kutu = document.getElementById('mesajKutusu');
+            const metin = tip === 'text' ? kutu.value.trim() : paylasimBaslik;
+
+            if (!metin && tip === 'text') return;
+            if (!aktifSohbetId) return;
+
+            const formData = new FormData();
+            formData.append('alici_id', aktifSohbetId);
+            formData.append('paylasim_tipi', tip);
+            formData.append('mesaj_metni', metin);
+            if (paylasimId) formData.append('paylasim_id', paylasimId);
+
+            const res = await fetch('/mesaj-gonder', { method: 'POST', body: formData });
+            const sonuc = await res.json();
+
+            if (sonuc.status === 'ok') {
+                kutu.value = '';
+                if(tip === 'text') {
+                    ekranaMesajEkle(metin, true);
+                } else {
+                    const kartHtml = interaktifKartUret(tip, paylasimId, paylasimBaslik);
+                    ekranaMesajEkle(kartHtml, true);
+                    paylasimModaliniKapat();
+                }
+                enAltaKaydir();
+            }
+        }
+
+        function ekranaMesajEkle(metin, bendenMi) {
+            const sohbetAlani = document.getElementById('sohbetAlani');
+            const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            
+            const html = bendenMi ? `
+                <div class="flex justify-end mb-2">
+                    <div class="bg-purple-700 text-white rounded-tl-xl rounded-br-xl rounded-bl-xl px-4 py-2 max-w-md shadow-md border border-purple-600">
+                        ${metin}
+                        <span class="text-[10px] text-purple-300 block mt-1 text-right opacity-80">${saat}</span>
+                    </div>
+                </div>` : `
+                <div class="flex justify-start mb-2">
+                    <div class="bg-gray-700 text-gray-100 rounded-tr-xl rounded-br-xl rounded-bl-xl px-4 py-2 max-w-md shadow-md border border-gray-600">
+                        ${metin}
+                        <span class="text-[10px] text-gray-400 block mt-1 text-right">${saat}</span>
+                    </div>
+                </div>`;
+            
+            sohbetAlani.innerHTML += html;
+        }
+
+        function enAltaKaydir() {
+            const s = document.getElementById('sohbetAlani');
+            s.scrollTop = s.scrollHeight;
+        }
+
+        function paylasimModaliniAc() { document.getElementById('paylasimModal').classList.remove('hidden'); }
+        function paylasimModaliniKapat() { document.getElementById('paylasimModal').classList.add('hidden'); }
+
+        document.getElementById('mesajKutusu')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') mesajGonder('text');
+        });
+    </script>
+</body>
+</html>

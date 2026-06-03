@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sosyal Akış - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .feed-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .question-card {
+            width: 100% !important;
+            max-width: none !important;
+            box-sizing: border-box;
+        }
+        .shared-content-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            margin: 15px 0;
+        }
+        .shared-content-box {
+            width: 100%;
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        /* Hover durumunda turuncu efekt */
+        .shared-content-box:hover {
+            border-color: #ff6600;
+            background: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.1);
+        }
+        .comment-bubble {
+            background: #252525;
+            padding: 10px 15px;
+            border-radius: 15px;
+            flex: 1;
+            border: 1px solid #333;
+            margin-bottom: 10px;
+        }
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal" class="active"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i>  Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i>Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-graduation-cap"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="header-card" style="background: linear-gradient(135deg, #ff9900, #ff4500); margin-bottom: 30px;">
+                <h1>🌍 Sosyal Akış</h1>
+                <p>Topluluğun paylaştığı güncel notlar ve sınav başarıları burada.</p>
+            </div>
+
+            <div class="feed-container">
+                {% for item in paylasimlar %}
+                {% set post = item.detay %}
+                <div class="question-card" style="border-left: 5px solid #ff6600; background: #1e1e1e; padding: 25px; border-radius: 15px; margin-bottom: 20px;">
+                    <div style="display: flex; gap: 15px; align-items: center; margin-bottom: 15px;">
+                        <img src="/static/{{ post[6] if post[6] else 'default_user.png' }}" 
+                             style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #ff6600;">
+                        <div>
+                            <strong style="display: block; font-size: 17px; color: #fff;">{{ post[5] }}</strong>
+                            <small style="color: #ff6600;">{{ post[4] }} • {{ post[1]|upper }} PAYLAŞTI</small>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 16px; line-height: 1.6; color: #e0e0e0; margin-bottom: 15px;">
+                        {{ post[3] }}
+                    </p>
+                    
+                    <a href="{% if post[1] == 'sinav' %}/sinav-baslat?icerik_id={{ post[2] }}{% else %}/ozet-det/{{ post[0] }}{% endif %}" class="shared-content-link">
+                        <div class="shared-content-box">
+                            <div style="font-size: 40px;">
+                                {% if post[1] == 'sinav' %}📊{% elif post[1] == 'ozet' %}📝{% else %}📚{% endif %}
+                            </div>
+                            <div style="flex: 1;">
+                                <strong style="color: #ff6600; display: block; font-size: 18px;">
+                                    {% if post[1] == 'sinav' %}
+                                        🚀 Sınav Başarı Oranı: %{{ post[8] if post[8] else '0' }}
+                                    {% else %}
+                                        📄 {{ post[9] if post[9] else 'Ders Özeti' }}
+                                    {% endif %}
+                                </strong>
+                                <small style="color: #ff9900; font-weight: bold; display: block; margin-top: 4px;">
+                                    {% if post[1] == 'sinav' %}👉 BU SINAVA SEN DE KATIL{% else %}👉 ÖZETİ İNCELE{% endif %}
+                                </small>
+                            </div>
+                        </div>
+                    </a>
+
+                    <div style="padding-top: 15px; border-top: 1px solid #333; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; gap: 25px;">
+                            <button onclick="begeniYap('{{ post[0] }}')" style="background: none; border: none; color: #ff4500; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 8px;">
+                                ❤️ <span id="like-count-{{ post[0] }}">{{ post[7] }}</span> Beğeni
+                            </button>
+                            <button style="background: none; border: none; color: #aaa; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                💬 {{ item.yorumlar|length }} Yorum
+                            </button>
+                        </div>
+                        
+                        <div onclick="kaydetYap('{{ post[0] }}')" style="color: #666; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <i class="fa-solid fa-bookmark"></i> <span id="save-text-{{ post[0] }}">Kaydet</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 15px; background: #181818; padding: 15px; border-radius: 10px;">
+                        {% for yorum in item.yorumlar %}
+                        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                            <img src="/static/{{ yorum[3] if yorum[3] else 'default_user.png' }}" style="width: 30px; height: 30px; border-radius: 50%;">
+                            <div class="comment-bubble">
+                                <strong style="color: #ff6600; font-size: 12px;">{{ yorum[2] }}</strong>
+                                <p style="color: #ddd; font-size: 13px; margin: 2px 0;">{{ yorum[0] }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="comment-input-{{ post[0] }}" placeholder="Yorum yaz..." style="flex: 1; background: #2c2c2c; border: 1px solid #444; border-radius: 20px; padding: 8px 15px; color: white; outline: none;">
+                            <button onclick="yorumYap('{{ post[0] }}')" style="background: #ff6600; border: none; color: white; border-radius: 50%; width: 35px; height: 35px; cursor: pointer; font-weight: bold;">➤</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function begeniYap(paylasimId) {
+            const formData = new FormData();
+            formData.append('paylasim_id', paylasimId);
+            try {
+                const response = await fetch('/begeni-yap', { method: 'POST', body: formData });
+                if (response.ok) { location.reload(); }
+            } catch (error) { console.error("Beğeni hatası:", error); }
+        }
+
+        async function kaydetYap(paylasimId) {
+            const saveText = document.getElementById(`save-text-${paylasimId}`);
+            saveText.innerText = "⏳...";
+            const formData = new FormData();
+            formData.append('paylasim_id', paylasimId);
+            try {
+                const response = await fetch('/kaydet-yap', { method: 'POST', body: formData });
+                if (response.ok) {
+                    saveText.innerText = "Kütüphaneye Eklendi!";
+                    saveText.style.color = "#ff6600";
+                }
+            } catch (error) { console.error("Kaydetme hatası:", error); }
+        }
+
+        async function yorumYap(paylasimId) {
+            const input = document.getElementById(`comment-input-${paylasimId}`);
+            if (!input.value.trim()) return;
+            const formData = new FormData();
+            formData.append('paylasim_id', paylasimId);
+            formData.append('yorum_metni', input.value);
+            try {
+                const response = await fetch('/yorum-yap', { method: 'POST', body: formData });
+                if (response.ok) { location.reload(); }
+            } catch (error) { console.error("Yorum hatası:", error); }
+        }
+    </script>
+</body>
+</html>

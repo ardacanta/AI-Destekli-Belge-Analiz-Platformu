@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş Yap - AI Soru Bankası</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Sisteme Giriş</h2>
+        <form action="/login-yap" method="POST">
+            <div class="form-group">
+                <label>E-posta Adresiniz (Gmail/Hotmail):</label>
+                <input type="email" name="email" placeholder="örnek@gmail.com" required>
+            </div>
+            <div class="form-group">
+                <label>Şifreniz:</label>
+                <input type="password" name="sifre" required>
+            </div>
+            <button type="submit">Giriş Yap</button>
+        </form>
+        <p>Hesabın yok mu? <a href="/register">Kayıt Ol</a></p>
+    </div>
+</body>
+</html>

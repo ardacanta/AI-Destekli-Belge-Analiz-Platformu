@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kayıt Ol - AI Soru Bankası</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        /* Kriterleri güzelleştirmek için küçük bir ek stil */
+        .sifre-kriterleri {
+            list-style: none;
+            padding: 5px 0;
+            margin: 0;
+        }
+        .sifre-kriterleri li {
+            font-size: 11px;
+            margin-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+        .gecersiz {
+            color: #666; /* Şart sağlanmadığında silik gri */
+            opacity: 0.7;
+        }
+        .gecerli {
+            color: #03dac6; /* Sağlandığında parlak yeşil/turkuaz */
+            font-weight: bold;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Yeni Öğrenci Kaydı</h2>
+        <form action="/register-yap" method="POST">
+            <div class="form-group">
+                <label>Ad Soyad:</label>
+                <input type="text" name="ad_soyad" placeholder="Örn: Arda Canta" required>
+            </div>
+            
+            <div class="form-group">
+                <label>E-posta Adresiniz:</label>
+                <input type="email" name="email" id="email-input" placeholder="örnek@gmail.com" required>
+                <small id="email-uyari" style="color: #ff4d4d; display: none; margin-top: 5px; font-size: 11px;">❌ Geçerli bir e-posta girin.</small>
+            </div>
+            
+            <div class="form-group">
+                <label>Şifre Belirleyin:</label>
+                <input type="password" name="sifre" id="sifre-input" required>
+                <ul class="sifre-kriterleri">
+                    <li id="kriter-uzunluk" class="gecersiz">○ En az 8 karakter</li>
+                    <li id="kriter-buyuk" class="gecersiz">○ En az 1 Büyük Harf</li>
+                    <li id="kriter-ozel" class="gecersiz">○ En az 1 Özel Karakter</li>
+                </ul>
+            </div>
+            
+            <button type="submit">Kayıt Ol</button>
+        </form>
+        
+        <p>Zaten hesabın var mı? <a href="/login">Giriş Yap</a></p>
+    </div>
+
+    <script>
+        const sifreInput = document.getElementById('sifre-input');
+        const kriterUzunluk = document.getElementById('kriter-uzunluk');
+        const kriterBuyuk = document.getElementById('kriter-buyuk');
+        const kriterOzel = document.getElementById('kriter-ozel');
+
+        sifreInput.addEventListener('input', function() {
+            const deger = sifreInput.value;
+            
+            // Uzunluk Kontrolü
+            if (deger.length >= 8) { 
+                kriterUzunluk.className = 'gecerli'; 
+                kriterUzunluk.innerText = '● En az 8 karakter'; 
+            } else { 
+                kriterUzunluk.className = 'gecersiz'; 
+                kriterUzunluk.innerText = '○ En az 8 karakter'; 
+            }
+            
+            // Büyük Harf Kontrolü
+            if (/[A-Z]/.test(deger)) { 
+                kriterBuyuk.className = 'gecerli'; 
+                kriterBuyuk.innerText = '● En az 1 Büyük Harf'; 
+            } else { 
+                kriterBuyuk.className = 'gecersiz'; 
+                kriterBuyuk.innerText = '○ En az 1 Büyük Harf'; 
+            }
+            
+            // Özel Karakter Kontrolü
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(deger)) { 
+                kriterOzel.className = 'gecerli'; 
+                kriterOzel.innerText = '● En az 1 Özel Karakter'; 
+            } else { 
+                kriterOzel.className = 'gecersiz'; 
+                kriterOzel.innerText = '○ En az 1 Özel Karakter'; 
+            }
+        });
+
+        const emailInput = document.getElementById('email-input');
+        const emailUyari = document.getElementById('email-uyari');
+        emailInput.addEventListener('input', function() {
+            const emailDeger = emailInput.value.toLowerCase();
+            if (emailDeger === '' || !emailDeger.includes('@')) { 
+                emailInput.style.borderColor = '#3d3d3d'; 
+                emailUyari.style.display = 'none'; 
+            } else if (emailDeger.includes('@') && !(emailDeger.endsWith('@gmail.com') || emailDeger.endsWith('@hotmail.com'))) { 
+                emailInput.style.borderColor = '#ff4d4d'; 
+                emailUyari.style.display = 'block'; 
+            } else { 
+                emailInput.style.borderColor = '#03dac6'; 
+                emailUyari.style.display = 'none'; 
+            }
+        });
+    </script>
+</body>
+</html>

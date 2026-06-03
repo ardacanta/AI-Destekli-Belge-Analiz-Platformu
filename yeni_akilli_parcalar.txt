@@ -1,0 +1,211 @@
+--- 1. PARÇA ---
+26.02.2026
+1
+YAZILIM MÜHENDİSLİĞİ Dr. Hakan ÜÇGÜN 
+1. Girişİçindekiler■ Genel Kavramlar■ Ders İçeriği■ Amaç■ Ders Kaynakları■ Ders Değerlendirme Süreci26.02.2026 Yazılım Mühendisliği Dersi 2
+Yazılım Nedir?■Bir bilgisayarda donanıma hayat veren ve bilgi işlemde kullanılan programlar, yordamlar, programlama dilleri ve belgelemelerin tümü. (TDK)■ Elektronik bir donanımı, belirli bir işi yapması için derlenmiş komutların bütünüdür.■ Yazılım, temelde bilgisayara nasıl çalışacağını söyleyen komutlar ve veriler bütünüdür.■ Yazılım, bilgisayarları çalıştırmak ve belirli görevleri yürütmek için kullanılan bir dizi talimat şeklinde özetle tanımlanmaktadır. ■ Veri veya programlamadan oluşan yazılım bir cihazda çalışan uygulamalara, komut dosyalarına ve programlar için kullanılan ve pek çok alan için geliştirilebilen bir kavramdır.26.02.2026 Yazılım Mühendisliği Dersi 3
+Yazılım Nedir?■ Yazılım bir üründür, ancak başka ürünler geliştirmeye veya elde etmeye yarayan bir araç da olabilir.
+
+--- 2. PARÇA ---
+Yazılım Mühendisliği Dersi 3
+Yazılım Nedir?■ Yazılım bir üründür, ancak başka ürünler geliştirmeye veya elde etmeye yarayan bir araç da olabilir. ■ Yazılım fiziksel bir ürün olmadığı için aşınmaz, ancak zamanla yetersizleşebilir. ■ Yazılım, yaşam döngüsü süresince değişikliklere uğrar.26.02.2026 Yazılım Mühendisliği Dersi 4Yaşam DöngüsüYazılımın bir fikir olarak doğmasından, kullanım dışı kalmasına kadar geçen süre.
+
+26.02.2026
+2
+Yazılım Mühendisliği■ Yazılım Mühendisliği terimi ilk kez 1968 yılında Almanya’da düzenlenen NATO Yazılım Mühendisliği konferansında gündeme gelmiştir.
+
+--- 3. PARÇA ---
+Mühendisliği■ Yazılım Mühendisliği terimi ilk kez 1968 yılında Almanya’da düzenlenen NATO Yazılım Mühendisliği konferansında gündeme gelmiştir.
+
+--- 4. PARÇA ---
+■ Yazılım Mühendisliği; gerçek makinelerde doğru ve verimli çalışan ekonomik yazılımlar elde etmek için sağlam mühendislik prensiplerinin elde edilmesidir.■ Yazılım Mühendisliği; yazılım üretimi ile ilgili tüm durumlarla ilgilenen bir mühendislik bilim dalıdır.■ Yazılım Mühendisliği; yazılım ürününün geliştirilmesi, işletilmesi ve bakımı için uygulanan; sistematik, disiplinli ve ölçülebilir yaklaşımdır.26.02.2026 Yazılım Mühendisliği Dersi 5
+Yazılım Mühendisliğinin Önemi■ Gelişmiş ülkelerin ekonomileri yazılıma bağlıdır.■ Giderek daha fazla sistem yazılım kontrollüdür.■ Yazılım mühendisliği, profesyonel yazılımgeliştirmeye yönelik teoriler, yöntemler vearaçlarla ilgilenir.■ Yazılım harcamaları, tüm gelişmiş ülkelerdeGSMH'nin önemli bir bölümünü temsiletmektedir.26.02.2026 Yazılım Mühendisliği Dersi 6
+
+--- 5. PARÇA ---
+ilgilenir.■ Yazılım harcamaları, tüm gelişmiş ülkelerdeGSMH'nin önemli bir bölümünü temsiletmektedir.26.02.2026 Yazılım Mühendisliği Dersi 6
+İyi Bir Yazılımın Özellikleri■ Doğruluk: Program yapması gereken işi tam ve hatasız bir şekilde yapabilmelidir.■ Kolay Kullanım: Programı kullanacak kişiler fazla yardım almadan, kendi başlarına kolayca kullanabilmelidir.■ Basitlik: Programın arayüzü mümkün olduğunca sade ve basit olmalıdır.■ Uyumluluk: Program çalıştığı sistemin üst versiyonlarında da çalışabilmeli, bunlara uyumlu olmalıdır.■ Taşınabilirlik: Programın farklı donanımlarda ve uygulamalarda kullanılmasıdır. ■ Tekrar kullanılabilirlik: Yazılımın tamamının ya da bir kısmının farklı bir projede kullanılmasıdır.
+
+--- 6. PARÇA ---
+donanımlarda ve uygulamalarda kullanılmasıdır. ■ Tekrar kullanılabilirlik: Yazılımın tamamının ya da bir kısmının farklı bir projede kullanılmasıdır.
+
+--- 7. PARÇA ---
+26.02.2026 Yazılım Mühendisliği Dersi 7
+Yazılım TürleriSistem Yazılımı■ Diğer programlara hizmet sunmak üzere hazırlanmış programlar.■ Derleyiciler, işletim sistemleri, vb.Mühendislik Yazılımı / Bilimsel Yazılım■ Mühendislik ve bilimsel hesaplamalarda kullanılmak üzere hazırlanmış programlar.Ağ Uygulamaları■ Ağ üzerinden haberleşerek hizmet almaya veya vermeye yönelik uygulamalar.26.02.2026 Yazılım Mühendisliği Dersi 8
+26.02.2026
+3
+
+--- 8. PARÇA ---
+Uygulamaları■ Ağ üzerinden haberleşerek hizmet almaya veya vermeye yönelik uygulamalar.26.02.2026 Yazılım Mühendisliği Dersi 8
+26.02.2026
+3
+
+--- 9. PARÇA ---
+Yazılım TürleriŞirket Yazılımı/Kurumsal Uygulamalar■ Belirli ticari iş gereksinimlerine yönelik programlar.■ İş süreçleri ile ilgili bilgiye sahip olmalıdır.■ Genellikle müşteriye özel tasarlanır.Gömülü (Embedded) Yazılım :■ Bir ürün veya sistemin bir parçası olup, bu sistemin kendisi ve/veya son kullanıcısı için denetim işlemleri yürüten programlar.■ Gerçek zamanlı (Real Time) uygulamalardır.26.02.2026 Yazılım Mühendisliği Dersi 9Yazılım TürleriYapay Zeka Yazılımları :■ Sayısal olmayan algoritmalarla karmaşık sorunları çözmeye yönelik yazılımlar.■ Robotik, uzman sistemler, örüntü tanıma (ses ve görüntü), vbEski Yazılım (Legacy Software)■ İş sürecinin önemli bir parçası olan ve çok uzun süredir kullanılan yazılımlar..26.02.2026 Yazılım Mühendisliği Dersi 10Yazılım Geliştirme SüreciAna İşlemler ■ Gereksinim analizi ■ Tasarım ■ Kodlama ■ Test ■ Bakım 26.02.2026 Yazılım Mühendisliği Dersi 11Destek İşlemler■ Proje izleme ve kontrol■ Yazılım kalitesinin sağlanması■ Teknik gözden geçirme■
+
+--- 10. PARÇA ---
+Test ■ Bakım 26.02.2026 Yazılım Mühendisliği Dersi 11Destek İşlemler■ Proje izleme ve kontrol■ Yazılım kalitesinin sağlanması■ Teknik gözden geçirme■ Yazılım belgelendirme yönetimi■ Belge hazırlama■ Ölçüm■ Yeniden kullanılabilirlik yönetimi■ Risk yönetimiYazılım Mühendisliği Hakkında YanılgılarProgramcı açısından yazılım hakkındaki yanılgılar–Yazılımı tamamlayıp müşteriye teslim edince işimiz biter.–Yazılım mühendisliğinin gereklerini uygulayarak boşuna çaba harcıyoruz.Müşteri açısından yazılım hakkındaki yanılgılar–Programın amaçlarını genel olarak belirlemek yeter, ayrıntılar sonra kararlaştırılabilir.–Yazılım esnektir. Değişen gereksinimler kolayca sisteme uyarlanabilir.İdari açıdan yazılım hakkındaki yanılgılar–İşler yetişmiyorsa takıma yeni programcılar ekleriz. –Geliştirmesini üstlendiğim yazılımı tamamen veya kısmen fason yaptırırım.26.02.2026 Yazılım Mühendisliği Dersi 12
+26.02.2026
+4
+Yazılım Süreçleri26.02.2026 Yazılım Mühendisliği Dersi 13
+Ders İçeriği1.
+
+--- 11. PARÇA ---
+fason yaptırırım.26.02.2026 Yazılım Mühendisliği Dersi 12
+26.02.2026
+4
+Yazılım Süreçleri26.02.2026 Yazılım Mühendisliği Dersi 13
+Ders İçeriği1. Yazılım Mühendisliğine Giriş2. Yazılım Yaşam-Döngü Modelleri3. Çevik Yazılım Geliştirme Metodolojileri4. Gereksinim Mühendisliği5. Yazılım Modelleme6. Yazılım Mimarisi ve Tasarımı7. Yazılım Yapımı8. Yazılım Entegrasyonu ve Testi9. Yazılım Bakımı10.
+
+--- 12. PARÇA ---
+Gereksinim Mühendisliği5. Yazılım Modelleme6. Yazılım Mimarisi ve Tasarımı7. Yazılım Yapımı8. Yazılım Entegrasyonu ve Testi9. Yazılım Bakımı10.
+
+--- 13. PARÇA ---
+Yazılım Kalite Güvencesi/Güvenlik26.02.2026 Yazılım Mühendisliği Dersi 14
+Yazılım Yaşam-Döngü Modelleri26.02.2026 Yazılım Mühendisliği Dersi 15•Gelişigüzel Model ( kodla-düzelt modeli)•Barok Modeli•Çağlayan (Şelale) Modeli•V Süreç Modeli•Helezonik (Sarmal) Model•Hızlı Uygulama Geliştirme (RAD) Modeli•Prototip Model•Artırımsal Model•Evrimsel Model•Yeniden Kullanılabilir ModelÇevik Yazılım Geliştirme Metodolojileri■ Çevik kavramı, dünyada yazılım süreçlerini daha esnek ve güçlü kılmak için kullanılan aynı zamanda yazılım süreçlerini de kısaltan kavramsal bir yazılım geliştirme sürecidir.■ Bu metodolojide, projenin ölçeği ne olursa olsun , proje küçük yinelemelere ayrılır ve her yineleme başlı başına bir proje olarak ele alınarak geliştirilir.■ Çevik yöntemler, kullanılabilir yazılımın çabuk bir şekilde üretilebilmesi düşüncesi ile tasarlanmıştır.
+
+--- 14. PARÇA ---
+bir proje olarak ele alınarak geliştirilir.■ Çevik yöntemler, kullanılabilir yazılımın çabuk bir şekilde üretilebilmesi düşüncesi ile tasarlanmıştır. ■ Çevik yöntemlerin amacı, yazılım sürecindeki genel giderleri azaltmak (örneğin, dokümantasyonu sınırlandırarak) ve aşırı yeniden çalışma yapmadan değişen gereksinimlere hızlı bir şekilde yanıt verebilmektir.26.02.2026 Yazılım Mühendisliği Dersi 16
+
+26.02.2026
+5
+Gereksinim Mühendisliği■ Gereksinim mühendisliği; müşterinin bir yazılımdan beklentilerini, operasyonel ve geliştirme esnasındaki kısıtları da dikkate alarak ortaya koyma ve gereksinimleri belgeleme işlemlerini sistematik olarak yapabilme disiplinidir.
+
+--- 15. PARÇA ---
+ve geliştirme esnasındaki kısıtları da dikkate alarak ortaya koyma ve gereksinimleri belgeleme işlemlerini sistematik olarak yapabilme disiplinidir. ■ Yazılımda neler yapılacağını, nasıl yapılacağını belirtmeksizin, doğru, eksiksiz, tutarlı ve muğlak olmayan ifadeler biçiminde belirtmek ve ortaya çıkartmak için tanımlanan süreçler bütünüdür.26.02.2026 Yazılım Mühendisliği Dersi 17Gereksinimleri ortaya çıkarmaGereksinim analizi ve müzakereGereksinimlerin belirlenmesiSistem modellemeGereksinimlerin doğrulanmasıGereksinim yönetimi
+Yazılım Gereksinim Analizi■ Gereksinim analizi,sistemlerin gerekliliklerini ve çelişkili durumlarını göz önüne alarak yazılımların analiz edilmesidir.
+
+--- 16. PARÇA ---
+Gereksinim Analizi■ Gereksinim analizi,sistemlerin gerekliliklerini ve çelişkili durumlarını göz önüne alarak yazılımların analiz edilmesidir. ■ Bu analiz ile yazılım gereksinimlerini analiz etmeyi, belgelemeyi, doğrulamayı ve yönetmeyi sağlayabiliriz.■ Yazılım gereksinimleri, geliştirilmesi istenen üründen nelerin beklendiğinin net açık bir şekilde ifade edilmesidir26.02.2026 Yazılım Mühendisliği Dersi 18
+Yazılım Mimarisi ve Tasarımı■ Mimari tasarım, bir yazılım sisteminin nasıl organize edilmesi gerektiğini anlamak ve bu sistemin genel yapısını tasarlamakla ilgilidir.■ Mimari tasarım, bir sistemdeki ana yapısal bileşenleri ve aralarındaki ilişkileri tanımladığı içintasarım ve gereksinim mühendisliğiarasındaki kritik bağlantıdır.26.02.2026 Yazılım Mühendisliği Dersi 19
+Yazılım Yapımı■ Oluşturulan yazılım ürünün programlama aşamasıdır.
+
+--- 17. PARÇA ---
+mühendisliğiarasındaki kritik bağlantıdır.26.02.2026 Yazılım Mühendisliği Dersi 19
+Yazılım Yapımı■ Oluşturulan yazılım ürünün programlama aşamasıdır. Basit ,okunabilir ve bakımı kolay olan kodlama tekniğiyle programlama yapılmalıdır.■ Kod yazmak, her ne kadar bir sanat niteliğinde olsa da, bir takım kurallara uymak ve disiplinli olmak gereklidir.■ Kodlama, ana sistem üzerinde, uygun bir dizin yapısı kullanılarak oluşturulan proje ortamında yapılır.■ Yazılım gerçekleştirim aşamasında elde edilen bazı bilgileri gelecekte kullanabilmek üzere düzenleşim yönetim sisteminde saklamak gerekebilir.  26.02.2026 Yazılım Mühendisliği Dersi 20
+Açık Kaynaklı SistemlerBir programlama dili bilen herkes "program" yazabilir, fakat herkes "yazılım" geliştiremez. 
+26.02.2026
+6
+Yazılım Entegrasyonu ve Testi■ Yazılım testinin amacı, bir programın kendinden beklenileni yaptığını göstermek ve piyasaya sürmeden önce olası hatalarını ortaya çıkarmaktır.
+
+--- 18. PARÇA ---
+Testi■ Yazılım testinin amacı, bir programın kendinden beklenileni yaptığını göstermek ve piyasaya sürmeden önce olası hatalarını ortaya çıkarmaktır. ■ Geliştirilen bir yazılımın sistematik olarak kontrol edilmesidir.26.02.2026 Yazılım Mühendisliği Dersi 21
+1. Yazılım çalışıyor mu?2. Çalışmıyorsa, derleme ve bağlama aşamaları gözden geçirilir. Çalışıyorsa;3. Yazılım, girdiler üzerinde doğru işlem yapıp, doğru çıktı üretiyor mu?4. Yazılımın hata toleransı nedir?5. Yazılımın, sistem kaynaklarının kullanımına dair davranışlarını nasıldır?6. Varsa, mevcut hatalar; yeni hatalar da doğuruyorlar mı?
+Yazılım Bakımı■ Bilgisayar tabanlı sistemlerin tasarlanıp geliştirilmesinden ve kullanıcıya tesliminden sonra bakım (maintenance) aşaması başlar.
+
+--- 19. PARÇA ---
+mı?
+Yazılım Bakımı■ Bilgisayar tabanlı sistemlerin tasarlanıp geliştirilmesinden ve kullanıcıya tesliminden sonra bakım (maintenance) aşaması başlar.
+
+--- 20. PARÇA ---
+■ Bakım; bir programın kullanıma sunulduktan sonra gelen taleplere göre değiştirmesi olarak tanımlanabilir.■ Bakım işleminde sistem mimarisinde büyük değişiklikler yerine daha küçük değişiklikler yapılmaktadır.■ Bakım işleri yalnızca hataları düzeltmek olmayıp ürünün tesliminden sonra yapılmasıgereken çeşitli türde işleri de kapsar.26.02.2026 Yazılım Mühendisliği Dersi 22
+•Düzeltici Bakım•Uyarlayıcı Bakım•İyileştirici Bakım•Önleyici BakımYazılım Kalite Güvencesi/Güvenlik26.02.2026 Yazılım Mühendisliği Dersi 23
+
+--- 21. PARÇA ---
+Dersi 22
+•Düzeltici Bakım•Uyarlayıcı Bakım•İyileştirici Bakım•Önleyici BakımYazılım Kalite Güvencesi/Güvenlik26.02.2026 Yazılım Mühendisliği Dersi 23
+
+--- 22. PARÇA ---
+Kaliteli Yazılım Ne Demektir?Gereksinimleri karşılayan,Amaçlanan kullanıma uygun,Zamanında tamamlanmış,Belirlenen bütçe sınırları içinde gerçekleştirilmiş,Standartlara uyumlu,Bakımı sağlanabilen yazılımdır.Yazılımda Kalitesizliğin SorunlarıMüşteri tarafındaki sorunlar:oGereksinimlerin sağlanamayışıKolay anlaşılabilir ve kullanılabilir olmamasıoİstenilen zamanda bakım yapılabilir olmamasıoEğitim desteğinin yetersiz olmasıYazılım firması tarafındaki sorunlar:oGeciken ya da bitmeyen projeleroYüksek maliyetoÇalışanların tatminsizliğioFirmaya olan güven kaybıAmaçBu ders kapsamında,– Yazılım mühendisliği kavramı,– Yazılım geliştirme yaşam döngüsü modelleri,– Gereksinimler, planlama, analiz, tasarım, uygulama,– Yazılım gereksinim belgesi,– Yazılım mühendisliğinde güncel yaklaşımlarkonularında bilgi kazanılması amaçlanmaktadır.26.02.2026 Yazılım Mühendisliği Dersi 24
+
+26.02.2026
+7
+Ders Kaynakları■ Ian Sommerville, Software Engineering, 10th Edition, Nobel Yayıncılık, 2015.■ Dr.
+
+--- 23. PARÇA ---
+Yazılım Mühendisliği Dersi 24
+
+26.02.2026
+7
+Ders Kaynakları■ Ian Sommerville, Software Engineering, 10th Edition, Nobel Yayıncılık, 2015.■ Dr. Fatih YÜCALAR ve Dr. Emin BORANDAĞ, Yazılım Mühendisliğinde Modern Yaklaşımlar, Nobel Yayıncılık26.02.2026 Yazılım Mühendisliği Dersi 25
+Ders Değerlendirme Süreci■ Arasınav■ Dönem Ödevi■ Final26.02.2026 Yazılım Mühendisliği Dersi 26
+Dönem Ödevi■ Bir proje üzerine çalışmaları yapılacaktır.■ Proje ekibi içerisinde 4-6 arasında öğrenci bulunacaktır.■ Her öğrencinin proje kapsamında farklı görevleri bulunmaktadır.■ Proje gerçeklenmiş şekilde ele alınmaktadır.■ Proje ile ilgili maliyet hesaplamaları ve planlama işlemleri yapılmaktadır.■ Proje ödevi sunum şeklinde gerçekleştirilir.26.02.2026 Yazılım Mühendisliği Dersi 27
+Özet■ Genel Kavramlar■ Ders İçeriği■ Amaç■ Ders Kaynakları■ Ders Değerlendirme Süreci26.02.2026 Yazılım Mühendisliği Dersi 28
+
+26.02.2026
+8
+Kaynaklar■ Dr. Öğr. Üyesi Nesrin AYDIN ATASOY - Yazılım Mühendisliği Ders Notları■ Dr. Öğr.
+
+--- 24. PARÇA ---
+Yazılım Mühendisliği Dersi 28
+
+26.02.2026
+8
+Kaynaklar■ Dr. Öğr. Üyesi Nesrin AYDIN ATASOY - Yazılım Mühendisliği Ders Notları■ Dr. Öğr. Üyesi Alper UĞUR - Yazılım Mühendisliği Ders Notları■ Doç. Dr. Sedat AKLEYLEK - Yazılım Mühendisliği Ders Notları■ Dr. Öğr. Üyesi Alper YARGIÇ - Yazılım Mühendisliği Ders Notları26.02.2026 Yazılım Mühendisliği Dersi 29
+26.02.2026 Yazılım Mühendisliği Dersi 3015 dakika ara…
+Ders İçeriği1. Github, Redmine, Gitlab, vb. platformlar2. Temiz Kod3. Proje Yönetim Metodolojileri (Scrum, Kanban, vb.)4. Proje Yönetimi, Trello, Bilgi İşleme Analizi Soruları5. UML Diyagramları6. SOLID ve Kalıtım7. Design Pattern/Framework8. Yazılım Test Yöntemleri9. Yazılım Dökümantasyon/Belgelendirme Platformları10. KVKK 26.02.2026 Yazılım Mühendisliği Dersi 31
+Sürüm Kontrol Sistemleri  (Git, SVN, Github, Redmine, Gitlab, vb.)■ Sürüm kontrol sistemi, yazılım ekiplerinin zaman içinde kaynak kodda yapılan değişiklikleri yönetmesine yardımcı olan yazılım araçtır.
+
+--- 25. PARÇA ---
+Gitlab, vb.)■ Sürüm kontrol sistemi, yazılım ekiplerinin zaman içinde kaynak kodda yapılan değişiklikleri yönetmesine yardımcı olan yazılım araçtır.
+
+--- 26. PARÇA ---
+■ Kaynak kod yönetimi olarak da adlandırılan sürüm kontrolü, zaman içinde dosyalarda yapılan değişiklikleri yönetmenize ve bu değişiklikleri bir veritabanında depolamanıza olanak tanır.■Sürüm kontrolügeliştiricilerin daha hızlı hareket etmesine yardımcı olur.26.02.2026 Yazılım Mühendisliği Dersi 32
+
+26.02.2026
+9
+Temiz Kod■ Kavram, Robert Cecil Martin tarafından yazılmış “Clean Code” kitabı ile ilişkilendirilmiş ve oradan ortaya çıkmıştır.■ Clean Code (Temiz kod), kodun diğer yazılımcılar tarafından da kolay okunup, anlaşılması, üzerinde rahatlıkla geliştirme yapabilmeleri olarak tanımlanabilir.26.02.2026 Yazılım Mühendisliği Dersi 33
+•Readability (Okunabilirlik)•Changeability (Değiştirilebilirlik)•Extensibility (Genişletilebilirlik)•Maintainability (Sürdürülebilirlik)
+
+--- 27. PARÇA ---
+Dersi 33
+•Readability (Okunabilirlik)•Changeability (Değiştirilebilirlik)•Extensibility (Genişletilebilirlik)•Maintainability (Sürdürülebilirlik)
+Proje Yönetim Metodolojileri (Scrum, Kanban, vb.)■ Scrum ve Kanban Çevik proje yönetim metodolojilerinden biridir.■ Varolan bir sistem veya ürün prototipi için yönetme, geliştirme ve bakım metodolojisidir.■ Kompleks yazılım süreçlerinin yönetilmesi için kullanılır. Bunu yaparken bütünü parçalayan; tekrara dayalı bir yöntem izler.■ Düzenli geri bildirim ve planlamalarla hedefe ulaşmayı sağlar.26.02.2026 Yazılım Mühendisliği Dersi 34•Scrum; Adını Rugby isimli oyundan alır. Rugby gibi takım toplanır, planlama oyunu oynar ve görevler dağılarak herkes tek bir hedef için çalışır. 
+•Scrum oldukça planlı bir süreç gerektirirken, Kanban daha esnek bir süreçtir. •Scrum’da başlangıç ve bitiş süreleri belirlenmiş spritler ile yapılır. Kanban’da ise işin bitimi için belli bir süre belirlenmez.
+
+--- 28. PARÇA ---
+bir süreçtir. •Scrum’da başlangıç ve bitiş süreleri belirlenmiş spritler ile yapılır. Kanban’da ise işin bitimi için belli bir süre belirlenmez.
+
+--- 29. PARÇA ---
+•Scrum’da her kişinin bir görev rolü vardır ancak Kanban’da bu roller yoktur.Proje Yönetimi, Trello, Bilgi Analizi Soruları26.02.2026 Yazılım Mühendisliği Dersi 35
+•Trello, takımınızı her türlü proje, iş akışı ve görevtakibinde güçlendiren görsel bir araçtır.•Trello hayatınızı ve işlerinizi organize edip takip etmenizisağlayan genel anlamda bir proje yönetim aracıdır.
+UML Diyagramları•Unified Modelling Language(UML), yazılım sistemlerinin nesnelerini;tanımlamak,görselleştirmek, oluşturmak ve toplanan verileri dokümanteetmek için kullanılan birstandartlardilidir.•UML, büyük ve karmaşık sistemlerinmodellenmesindebaşarısı ispatlanmış deneyimlerin biraraya gelmesiyle oluşmuştur•Nesneye Dayalı Programlama ve yazılım geliştirme sürecinin önemli bir parçasıdır.•Her şeyden önce UML bir programlama dili değildir.•UML, yazılım projelerinin tasarımını daha çokgrafikselöğeler ile belirtir.26.02.2026 Yazılım Mühendisliği Dersi 36
+
+26.02.2026
+10
+
+--- 30. PARÇA ---
+dili değildir.•UML, yazılım projelerinin tasarımını daha çokgrafikselöğeler ile belirtir.26.02.2026 Yazılım Mühendisliği Dersi 36
+
+26.02.2026
+10
+SOLID ve Kalıtım■ SOLID yazılım prensipleri; geliştirilen yazılımın esnek, yeniden kullanılabilir, sürdürülebilir ve anlaşılırolmasını sağlayan, kod tekrarını önleyen ve Robert C. Martin tarafından öne sürülen prensipler bütünüdür.–1. S-Single Responsibility Principle (Tek Sorumluluk)■ Bir fonksiyona birden fazla iş verip onu birçok işten sorumlu tutmak yerine, her bir iş için ayrı bir metot oluşturmalıdır–2. O-Open/Closed Principle (Açık/Kapalı)■ Projede geliştirilen nesnelerin geliştirilmeye açık ama değişime kapalı olmaları gerektiğini ifade eder. Yani bir nesne davranışını değiştirmeden yeni özellikler kazabiliyor olmalıdır.–3. L-Liskov Substitution Principle (Yerine Geçme)■ Miras alarak türemiş olan class’ların önce miras aldıkları nesnenin tüm özelliklerini kullanması, daha sonra da kendi özelliklerini barındırmasıdır –4.
+
+--- 31. PARÇA ---
+alarak türemiş olan class’ların önce miras aldıkları nesnenin tüm özelliklerini kullanması, daha sonra da kendi özelliklerini barındırmasıdır –4. I-Interface Segregation Principle (Arayüz Ayırımı)■ Bir interface’e gerekenden fazla sorumluluk eklemek yerine, daha özelleştirilmiş birden fazla interfaceoluşturulmalıdır. –5.
+
+--- 32. PARÇA ---
+(Arayüz Ayırımı)■ Bir interface’e gerekenden fazla sorumluluk eklemek yerine, daha özelleştirilmiş birden fazla interfaceoluşturulmalıdır. –5.
+
+--- 33. PARÇA ---
+D-Dependency Inversion Principle (Bağımlılığın Ters Çevrilmesi)■ Alt sınıflarda yapılan değişiklikler üst sınıfları etkilememelidir yani sınıflar arası bağımlılıklar olabildiğince az olmalıdır ve özellikle üst seviye sınıflar, alt seviye sınıflara bağımlı olmamalıdır.26.02.2026 Yazılım Mühendisliği Dersi 37
+
+--- 34. PARÇA ---
+olabildiğince az olmalıdır ve özellikle üst seviye sınıflar, alt seviye sınıflara bağımlı olmamalıdır.26.02.2026 Yazılım Mühendisliği Dersi 37
+
+--- 35. PARÇA ---
+Design Pattern■ Tasarım kalıpları, yazılım geliştiricilerin yazılım geliştirme sırasında karşılaştıkları genel sorunların çözümüdür.■ Yazılım tasarımında ortaya çıkan yaygın sorunlara karşı en basit ve en efektif biçimde yeniden kullanılabilir çözümler sağlar.■ Tasarım kalıpları bir fonksiyon, ya da sınıf gibi hazır olarak bulup kodunuza ekleyebileceğiniz parçalar değil, problem çözümü için kullanılan genel konseptlerdir.26.02.2026 Yazılım Mühendisliği Dersi 38•Yaratımsal Desenler (Creational Patterns)kodun esnekliğini ve tekrar kullanılabilirliğini arttıran nesne oluşturma mekanizmaları sunarlar.•Yapısal Desenler (Structural Patterns)yapının esnekliği ve verimliliğini bozmadan nesneler ve sınıfların daha büyük yapılar oluşturmak için nasıl bir araya getirileceğini tanımlarlar.•Davranışsal Desenler (Behavioral Patterns)nesneler arasında etkin bir iletişim ve sorumluluk atamasının yapılmasını sağlarlar.Yazılım Test Yöntemleri26.02.2026 Yazılım Mühendisliği Dersi 39
+
+--- 36. PARÇA ---
+arasında etkin bir iletişim ve sorumluluk atamasının yapılmasını sağlarlar.Yazılım Test Yöntemleri26.02.2026 Yazılım Mühendisliği Dersi 39
+•Kara Kutu Testi; sistemin, yazılımın iç yapısı hakkında bilgi sahibi olunmadan yani koda bakılmadan sistemin işlevselliğini ölçmeye yarayan test tekniğidir.•Kara kutu testlerindeki amaç, gereksinimleri karşılayan çıktıların alınıp alınmadığını ölçümlemektir.•Beyaz Kutu Testi; yazılımın iç yapısının bilinerek, ölçümlenerek test senaryolarının tasarlandığı tekniktir.•Bu yöntemdeki ana amaç kod parçacıklarının tek tek test edilerek aslında en küçük parçacık halinde bile sağlıklı bir şekilde çalıştırılabildiğinin görülmesidir.
+
+--- 37. PARÇA ---
+ana amaç kod parçacıklarının tek tek test edilerek aslında en küçük parçacık halinde bile sağlıklı bir şekilde çalıştırılabildiğinin görülmesidir.
+Yazılım Dökümantasyon /Belgelendirme Platformları■ Şirket hafızasını oluşturmak, bilgi birikimi kaybetmemek için proje dokümanları oluşturulur.■ Bu belgeler ürün hakkında bilgi vermek, işlevselliğini açıklamak, paydaşlar ve geliştiriciler arasında çıkabilecek olan tüm sorulara yanıt sağlamak için mevcuttur.■ Proje yönetim ekibi, dokümantasyon kalitesine ve doğru bilgiler içerdiğine çok dikkat etmelidir.
+
+--- 38. PARÇA ---
+olan tüm sorulara yanıt sağlamak için mevcuttur.■ Proje yönetim ekibi, dokümantasyon kalitesine ve doğru bilgiler içerdiğine çok dikkat etmelidir.
+
+--- 39. PARÇA ---
+Aksi takdirde yanlış yönlendirme sonucu ortaya çıkan ürün beklentileri karşılamayabilir.26.02.2026 Yazılım Mühendisliği Dersi 40
+
+26.02.2026
+11
+KVKK ■KVKK, kişisel verilerin korunma kanunu anlamına gelmektedir.■ “Kişisel veri”, kimliği belirli veya belirlenebilir gerçek kişiye ilişkin her türlü bilgiyi ifade etmektedir.■ Söz konusu olan KVKK kanun metini 24 Mart 2016 tarihinde TBMM Genel Kurulu tarafından kabul edilerek kanunlaşmış ve 7 Nisan 2016 tarih ve 29677 sayılı Resmî Gazetede yayımlanarak yürürlüğe girmiştir.■ Uluslararası belgeler, mukayeseli hukuk uygulamaları ve ülkemizin ihtiyaçları göz önüne alınması için hazırlanan bu kanun ile kişisel verilerin çağdaş standartlarda işlenmesi ve koruma altına alınması amaçlanmaktadır.26.02.2026 Yazılım Mühendisliği Dersi 41Veriyi Hangi Ortamda Olursa Olsun Korumak Zorundayız!
+
+--- 40. PARÇA ---
+işlenmesi ve koruma altına alınması amaçlanmaktadır.26.02.2026 Yazılım Mühendisliği Dersi 41Veriyi Hangi Ortamda Olursa Olsun Korumak Zorundayız!
+Ders İçeriğiSoru - Cevap Etkinlikleri■ Aktif olarak çalışan mezun öğrencilerimiz ile yazılım mühendisliği alanında soru cevap etkinlikleri,■ Farklı alanlarda (Web, Mobil, SAP, Oyun vb.) çalışan öğrencilerimiz ile güncel teknolojiler ve çalışmalar üzerine söyleşiler26.02.2026 Yazılım Mühendisliği Dersi 42
+26.02.2026 Yazılım Mühendisliği Dersi 43
+Kaynaklar■ Dr. Öğr. Üyesi Nesrin AYDIN ATASOY - Yazılım Mühendisliği Ders Notları■ Dr. Öğr. Üyesi Alper UĞUR - Yazılım Mühendisliği Ders Notları■ Doç. Dr. Sedat AKLEYLEK - Yazılım Mühendisliği Ders Notları■ Dr. Öğr. Üyesi Alper YARGIÇ - Yazılım Mühendisliği Ders Notları26.02.2026 Yazılım Mühendisliği Dersi 44
+

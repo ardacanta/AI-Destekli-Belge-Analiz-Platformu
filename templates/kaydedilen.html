@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kütüphanem - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .category-header {
+            color: #bb86fc;
+            margin: 30px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+        }
+        .save-card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .save-card:hover {
+            border-color: #bb86fc; /* Mor temayla uyum için düzeltildi */
+            transform: translateX(10px);
+        }
+        .save-info h3 { color: #fff; margin-bottom: 5px; }
+        .save-info p { color: #aaa; font-size: 14px; }
+        
+        .btn-start {
+            background: #03dac6;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-start:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+        
+        /* Sidebar ikon uyumu */
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa</a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i> Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler" class="active"><i class="fa-solid fa-bookmark"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+        <div class="content">
+            <div class="header-card" style="background: linear-gradient(135deg, #bb86fc, #6200ea); margin-bottom: 30px;">
+                <h1>🔖 Kütüphanem</h1>
+                <p>Sosyal akıştan kaydettiğin tüm sınavlar ve özetler burada seni bekliyor.</p>
+            </div>
+
+            <div class="category-header"><i class="fa-solid fa-chart-column"></i> Kaydedilen Sınavlar</div>
+            {% for kayit in kayitlar if kayit[0] == 'sinav' %}
+            <div class="save-card">
+                <div class="save-info">
+                    <h3>{{ kayit[4] if kayit[4] else 'Paylaşılan Sınav' }}</h3>
+                    <p>Paylaşan: <strong>{{ kayit[3] }}</strong> • {{ kayit[2] }}</p>
+                </div>
+                <a href="/sinav-baslat?icerik_id={{ kayit[1] }}" class="btn-start">Sınava Gir</a>
+            </div>
+            {% endfor %}
+
+            <div class="category-header"><i class="fa-solid fa-file-lines"></i> Kaydedilen Özetler</div>
+            {% for kayit in kayitlar if kayit[0] == 'ozet' %}
+            <div class="save-card">
+                <div class="save-info">
+                    <h3>{{ kayit[4] if kayit[4] else 'Ders Özeti' }}</h3>
+                    <p>Paylaşan: <strong>{{ kayit[3] }}</strong> • {{ kayit[2] }}</p>
+                </div>
+                <!-- 🔥 ROTA /ozet-det/ OLARAK DÜZELTİLDİ, SİYAH EKRAN HATASI ÇÖZÜLDÜ -->
+                <a href="/ozet-det/{{ kayit[5] }}" class="btn-start" style="background: #bb86fc;">Özeti Oku</a>
+            </div>
+            {% endfor %}
+
+            {% if not kayitlar %}
+            <div style="text-align: center; padding: 100px 0; color: #666;">
+                <div style="font-size: 50px; margin-bottom: 20px;">📭</div>
+                <p>Henüz bir içerik kaydetmedin. <br> Sosyal akışı keşfetmeye ne dersin?</p>
+                <a href="/sosyal" style="color: #bb86fc; text-decoration: none; font-weight: bold; margin-top: 10px; display: inline-block;">Keşfetmeye Başla →</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akıllı Asistan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .ai-message p { margin-bottom: 0.5rem; }
+        .ai-message strong { color: #d8b4fe; } 
+        .delete-active { color: #ef4444 !important; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); }
+    </style>
+</head>
+<body class="bg-gray-900 h-screen flex flex-col overflow-hidden text-gray-200" style="font-family: 'Poppins', sans-serif;">
+
+    <header class="bg-purple-800 text-white shadow-lg p-4 flex justify-between items-center border-b border-purple-900">
+        <div class="font-bold text-xl flex items-center">
+            <i class="fa-solid fa-brain text-2xl mr-3 shadow-lg rounded-full bg-gray-800 text-purple-400 p-2 border border-purple-500"></i>
+            Akıllı Asistan
+        </div>
+        <a href="/index" class="hover:text-purple-300 transition bg-purple-900/50 hover:bg-purple-900 px-4 py-2 rounded-lg font-semibold border border-purple-700"><i class="fa-solid fa-arrow-left mr-1"></i> Panele Dön</a>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden">
+        
+        <div class="w-1/4 bg-gray-900 border-r border-gray-700 flex flex-col hidden md:flex">
+            <div class="p-4 bg-gray-800 border-b border-gray-700 flex justify-between items-center">
+                <div>
+                    <h3 class="font-bold text-purple-400"><i class="fa-solid fa-clock-rotate-left mr-2"></i>Geçmiş Sohbetler</h3>
+                    <p class="text-xs text-gray-400 mt-1">Önceki konuşmaların</p>
+                </div>
+                <div class="flex gap-1">
+                    <button id="topluSilBtn" onclick="secilenleriSil()" class="text-gray-600 transition p-2 rounded-lg hover:bg-red-900/30" title="Seçilenleri Sil">
+                        <i class="fa-solid fa-trash-can text-lg"></i>
+                    </button>
+                    <button onclick="window.location.href='/ai-hoca'" class="text-gray-400 hover:text-purple-400 transition p-2 rounded-lg hover:bg-gray-700" title="Yeni Sohbet Başlat">
+                        <i class="fa-solid fa-pen-to-square text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-2 bg-gray-900">
+                {% if sohbetler %}
+                    {% for sohbet in sohbetler %}
+                    <div class="flex items-center p-3 border {% if aktif_oturum_id == sohbet[0] %}border-purple-500 bg-gray-800{% else %}border-gray-700 bg-gray-800/50{% endif %} rounded-lg text-sm shadow-sm transition hover:border-purple-400 group relative">
+                        <input type="checkbox" value="{{ sohbet[1] }}" data-session-id="{{ sohbet[0] }}" onchange="silmeButonunuGuncelle()" class="konu-checkbox w-4 h-4 text-purple-600 bg-gray-700 border-gray-600 rounded focus:ring-purple-500 mr-3 cursor-pointer">
+                        <a href="/ai-hoca?session_id={{ sohbet[0] }}" class="flex-1 flex items-center overflow-hidden outline-none">
+                            <i class="fa-regular fa-message {% if aktif_oturum_id == sohbet[0] %}text-purple-400{% else %}text-purple-600{% endif %} mr-3 transition"></i>
+                            <span class="truncate text-gray-300 font-semibold group-hover:text-purple-300 transition" title="{{ sohbet[1] }}">{{ sohbet[1] }}</span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="flex flex-col items-center justify-center h-40 opacity-50">
+                        <i class="fa-regular fa-comments text-4xl mb-3 text-purple-500"></i>
+                        <p class="text-sm text-gray-400 italic text-center">Henüz bir sohbet geçmişi yok.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col bg-gray-800 relative">
+            <div id="aiSohbetAlani" class="flex-1 overflow-y-auto p-6 space-y-6 no-scrollbar bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+                {% if gecmis_mesajlar %}
+                    {% for msg in gecmis_mesajlar %}
+                        {% if msg[0] == 'user' %}
+                        <div class="flex justify-end">
+                            <div class="bg-purple-700 text-white rounded-2xl rounded-tr-none px-5 py-3 max-w-2xl shadow-md border border-purple-600">
+                                {{ msg[1] }}
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="flex justify-start">
+                            <div class="flex max-w-2xl">
+                                <img src="https://ui-avatars.com/api/?name=AI&background=6b21a8&color=fff&rounded=true" class="w-10 h-10 mr-3 shadow-md border border-purple-500">
+                                <div class="bg-gray-700 text-gray-200 rounded-2xl rounded-tl-none px-5 py-4 shadow-md border border-gray-600 ai-message ai-raw-message">
+                                    {{ msg[1] }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="flex justify-start">
+                        <div class="flex max-w-2xl">
+                            <img src="https://ui-avatars.com/api/?name=AI&background=6b21a8&color=fff&rounded=true" class="w-10 h-10 mr-3 shadow-md border border-purple-500">
+                            <div class="bg-gray-700 text-gray-200 rounded-2xl rounded-tl-none px-5 py-4 shadow-md border border-gray-600 ai-message">
+                                <strong>Merhaba Arda! Ben Akıllı Asistan.</strong><br>
+                                Sana her konuda yardımcı olabilirim. Bana genel sorular sorabilir, PDF'lerini seçip onlar üzerine konuşabiliriz!
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="px-6 py-3 flex gap-2 overflow-x-auto no-scrollbar bg-gray-800 border-t border-gray-700 shadow-inner">
+                <button onclick="tetikleOzetCikar()" class="whitespace-nowrap bg-gray-700 border border-purple-600 text-purple-300 hover:bg-purple-900 hover:text-purple-200 px-4 py-2 rounded-full text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-bolt text-yellow-500 mr-1"></i> Özet Çıkar
+                </button>
+                <button onclick="karmaSinavBaslat()" class="whitespace-nowrap bg-gray-700 border border-purple-600 text-purple-300 hover:bg-purple-900 hover:text-purple-200 px-4 py-2 rounded-full text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-pen-clip text-blue-400 mr-1"></i> Karma Sınav Yap
+                </button>
+                <button onclick="pdfModalAc()" class="whitespace-nowrap bg-gray-700 border border-purple-600 text-purple-300 hover:bg-purple-900 hover:text-purple-200 px-4 py-2 rounded-full text-sm font-semibold transition shadow-sm">
+                    <i class="fa-solid fa-file-pdf text-red-400 mr-1"></i> PDF'lerim
+                </button>
+            </div>
+
+            <div id="seciliPdfAlani" class="hidden px-6 py-2 bg-gray-800 flex flex-wrap gap-2 animate-in slide-in-from-bottom-2 border-t border-gray-700">
+            </div>
+
+            <div class="p-4 bg-gray-800 border-t border-gray-700 flex items-center shadow-lg z-10">
+                <input id="aiMesajKutusu" type="text" placeholder="Bir şey sor veya 'sınav yap' de..." 
+                       class="flex-1 bg-gray-700 text-white placeholder-gray-400 rounded-xl px-5 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 transition border border-gray-600">
+                <button onclick="aiSor()" class="bg-purple-600 hover:bg-purple-500 text-white rounded-xl w-12 h-12 flex items-center justify-center ml-3 transition shadow-lg border border-purple-500 transform hover:scale-105">
+                    <i class="fa-solid fa-paper-plane text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pdfModal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center backdrop-blur-sm transition-opacity">
+        <div class="bg-gray-800 border border-purple-500 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95">
+            <div class="p-4 bg-purple-800 flex justify-between items-center text-white">
+                <h3 class="font-bold"><i class="fa-solid fa-file-pdf mr-2"></i> PDF Kütüphanem</h3>
+                <button onclick="pdfModalKapat()" class="hover:text-gray-300 transition transform hover:scale-110"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-4 max-h-80 overflow-y-auto space-y-2 no-scrollbar">
+                {% if pdfler %}
+                    {% for pdf in pdfler %}
+                    <div class="p-3 bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded-xl transition flex justify-between items-center group">
+                        <div class="flex items-center truncate mr-2">
+                            <i class="fa-solid fa-file-pdf text-red-400 mr-3 text-2xl"></i>
+                            <span class="text-gray-200 font-semibold truncate">{{ pdf[1] }}</span>
+                        </div>
+                        <input type="checkbox" value="{{ pdf[0] }}" data-baslik="{{ pdf[1] }}" onchange="pdfSecimGuncelle()" class="pdf-secim-checkbox w-5 h-5 text-purple-600 bg-gray-800 border-gray-600 rounded focus:ring-purple-500 cursor-pointer">
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-gray-400 text-sm text-center py-6 italic">Sisteme henüz PDF yüklemediniz.</p>
+                {% endif %}
+            </div>
+            <div class="p-3 bg-gray-900 border-t border-gray-700 flex justify-end">
+                <button onclick="pdfModalKapat()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold px-5 py-2 rounded-lg text-sm transition">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sessionData" data-id="{% if aktif_oturum_id %}{{ aktif_oturum_id }}{% else %}null{% endif %}" class="hidden"></div>
+
+    <script>
+        let rawSessionId = document.getElementById('sessionData').getAttribute('data-id');
+        let aktifOturumId = rawSessionId === 'null' ? null : Number(rawSessionId);
+        let seciliPdfIdleri = []; 
+
+        // 🔥 SOHBET DETAY FORMATLAYICI
+        function formatMessage(element) {
+            let text = element.innerHTML.trim();
+            if (text.includes('[SINAV_MODU]')) {
+                let hamKonu = text.split('[SINAV_MODU]:')[1] || "";
+                let temizKonu = hamKonu.split('\n')[0].split('DOKÜMAN')[0].split('BELGE')[0].split('KURAL')[0].trim();
+                if (temizKonu.length > 50) temizKonu = temizKonu.substring(0, 47) + "...";
+                if (temizKonu.length < 2) temizKonu = "Seçili PDF Konusu";
+
+                element.innerHTML = `
+                    <div class="bg-gray-800 border-2 border-purple-600 rounded-2xl p-4 shadow-lg min-w-[200px] animate-in zoom-in duration-300">
+                        <h4 class="font-bold text-gray-100 text-xs mb-3 flex items-center">
+                            <i class="fa-solid fa-file-signature text-purple-400 mr-2"></i> Özel Sınav Hazır!
+                        </h4>
+                        <p class="text-[10px] text-purple-300 uppercase mb-3 font-bold">Konu: ${temizKonu}</p>
+                        <button onclick="window.location.href='/ai-konu-sinavi?konu=${encodeURIComponent(temizKonu)}'" 
+                                class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2 rounded-lg text-xs transition shadow-md">
+                            Sınavı Şimdi Başlat
+                        </button>
+                    </div>
+                `;
+            } else {
+                text = text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-purple-300">$1</strong>');
+                text = text.replace(/\n/g, '<br>');
+                element.innerHTML = text;
+            }
+            element.classList.remove('ai-raw-message');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.ai-raw-message').forEach(el => formatMessage(el));
+            enAltaKaydir();
+            silmeButonunuGuncelle();
+        });
+
+        function silmeButonunuGuncelle() {
+            const seciliSayisi = document.querySelectorAll('.konu-checkbox:checked').length;
+            const btn = document.getElementById('topluSilBtn');
+            if(seciliSayisi > 0) { btn.classList.add('delete-active'); btn.classList.remove('text-gray-600'); btn.classList.add('text-red-500'); }
+            else { btn.classList.remove('delete-active'); btn.classList.add('text-gray-600'); btn.classList.remove('text-red-500'); }
+        }
+
+        async function secilenleriSil() {
+            const seciliKutular = document.querySelectorAll('.konu-checkbox:checked');
+            if (seciliKutular.length === 0) return;
+            if (!confirm(`Seçilen ${seciliKutular.length} sohbeti silmek istediğine emin misin?`)) return;
+
+            let silinecekIdler = [];
+            seciliKutular.forEach(kutu => silinecekIdler.push(kutu.getAttribute('data-session-id')));
+
+            try {
+                const response = await fetch('/ai-oturum-sil', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: `ids=${silinecekIdler.join(',')}`
+                });
+                if (response.ok) { location.reload(); }
+            } catch (e) { console.error("Silme hatası:", e); alert("Silme sırasında bir hata oluştu."); }
+        }
+
+        function pdfModalAc() { document.getElementById('pdfModal').classList.remove('hidden'); }
+        function pdfModalKapat() { document.getElementById('pdfModal').classList.add('hidden'); }
+
+        // Ç KLU PDF ETİKET GÜNCELLEME MOTORU
+        function pdfSecimGuncelle() {
+            const checkboxes = document.querySelectorAll('.pdf-secim-checkbox:checked');
+            const etiketAlani = document.getElementById('seciliPdfAlani');
+            
+            seciliPdfIdleri = [];
+            etiketAlani.innerHTML = '';
+
+            if (checkboxes.length === 0) {
+                etiketAlani.classList.add('hidden');
+                return;
+            }
+
+            checkboxes.forEach(cb => {
+                const pid = cb.value;
+                const baslik = cb.getAttribute('data-baslik');
+                seciliPdfIdleri.push(Number(pid));
+
+                const tagHtml = `
+                    <div class="flex items-center text-sm text-purple-200 bg-purple-900/50 px-3 py-1.5 rounded-lg border border-purple-600 shadow-sm pr-8 relative">
+                        <i class="fa-solid fa-file-pdf text-red-400 mr-2 text-base"></i>
+                        <span class="font-semibold truncate max-w-[150px] text-xs">${baslik}</span>
+                        <button onclick="tekPdfIptal('${pid}')" class="absolute right-2 top-2 text-purple-300 hover:text-red-400 transition">
+                            <i class="fa-solid fa-times text-xs"></i>
+                        </button>
+                    </div>
+                `;
+                etiketAlani.insertAdjacentHTML('beforeend', tagHtml);
+            });
+
+            etiketAlani.classList.remove('hidden');
+        }
+
+        function tekPdfIptal(pid) {
+            const cb = document.querySelector(`.pdf-secim-checkbox[value="${pid}"]`);
+            if (cb) {
+                cb.checked = false;
+                pdfSecimGuncelle();
+            }
+        }
+
+        // 🔥 GÜNCELLENEN ETKİLİ ÖZET ÇIKARMA FONKSİYONU (YAZIP DİREKT GÖNDERİR)
+        function tetikleOzetCikar() {
+            let komut = "";
+            if(seciliPdfIdleri.length === 0) {
+                komut = 'Bana genel bir çalışma özeti çıkarır mısın?';
+            } else {
+                komut = 'Seçili PDF dökümanlarının bana detaylı bir çalışma özetini çıkarır mısın?';
+            }
+            document.getElementById('aiMesajKutusu').value = komut;
+            aiSor(); 
+        }
+
+        // KARMA SINAV BAŞLATICI
+        function karmaSinavBaslat() {
+            const seciliKutular = document.querySelectorAll('.konu-checkbox:checked');
+            if (seciliKutular.length > 0) {
+                let secilenKonular = [];
+                seciliKutular.forEach(kutu => secilenKonular.push(kutu.value));
+                window.location.href = `/ai-genel-sinav?konular=${encodeURIComponent(secilenKonular.join(','))}`;
+                return;
+            }
+
+            if (seciliPdfIdleri.length > 0) {
+                window.location.href = `/ai-genel-sinav?pdf_ids=${seciliPdfIdleri.join(',')}`;
+            } else {
+                window.location.href = '/ai-genel-sinav';
+            }
+        }
+
+        function hazirKomutYaz(komut) { document.getElementById('aiMesajKutusu').value = komut; document.getElementById('aiMesajKutusu').focus(); }
+
+        // SOHBET GÖNDERİM MOTORU
+        async function aiSor() {
+            const kutu = document.getElementById('aiMesajKutusu');
+            const metin = kutu.value.trim();
+            if (!metin) return;
+            ekranaMesajEkle(metin, true);
+            kutu.value = '';
+            
+            const loadingId = ekranaLoadingEkle();
+            enAltaKaydir();
+
+            try {
+                const formData = new FormData();
+                formData.append('soru', metin);
+                if (aktifOturumId) formData.append('oturum_id', aktifOturumId);
+                if (seciliPdfIdleri.length > 0) formData.append('pdf_ids', seciliPdfIdleri.join(','));
+                
+                const response = await fetch('/ai-hoca-sor', { method: 'POST', body: formData });
+                const sonuc = await response.json();
+                
+                document.getElementById(loadingId).remove();
+                
+                if (sonuc.status === 'ok') {
+                    if (!aktifOturumId && sonuc.oturum_id) {
+                        aktifOturumId = sonuc.oturum_id;
+                        window.history.pushState({}, '', '/ai-hoca?session_id=' + aktifOturumId);
+                    }
+                    const html = `<div class="flex justify-start"><div class="flex max-w-2xl"><img src="https://ui-avatars.com/api/?name=AI&background=6b21a8&color=fff&rounded=true" class="w-10 h-10 mr-3 shadow-md border border-purple-500"><div class="bg-gray-700 text-gray-200 rounded-2xl rounded-tl-none px-5 py-4 shadow-md border border-gray-600 ai-message new-msg">${sonuc.cevap}</div></div></div>`;
+                    document.getElementById('aiSohbetAlani').insertAdjacentHTML('beforeend', html);
+                    formatMessage(document.querySelector('.new-msg'));
+                    document.querySelector('.new-msg').classList.remove('new-msg');
+                }
+            } catch (e) { 
+                if(document.getElementById(loadingId)) document.getElementById(loadingId).remove();
+                console.error("Hata:", e); 
+            }
+            enAltaKaydir();
+        }
+
+        function ekranaMesajEkle(metin, bendenMi) {
+            const html = bendenMi ? 
+                `<div class="flex justify-end"><div class="bg-purple-700 text-white rounded-2xl rounded-tr-none px-5 py-3 max-w-2xl shadow-md border border-purple-600">${metin}</div></div>` : 
+                `<div class="flex justify-start"><div class="flex max-w-2xl"><img src="https://ui-avatars.com/api/?name=AI&background=6b21a8&color=fff&rounded=true" class="w-10 h-10 mr-3 shadow-md border border-purple-500"><div class="bg-gray-700 text-gray-200 rounded-2xl rounded-tl-none px-5 py-4 shadow-md border border-gray-600 ai-message">${metin}</div></div></div>`;
+            document.getElementById('aiSohbetAlani').insertAdjacentHTML('beforeend', html);
+        }
+
+        function ekranaLoadingEkle() {
+            const id = 'loading-' + Date.now();
+            const html = `<div id="${id}" class="flex justify-start"><div class="flex max-w-2xl items-end"><img src="https://ui-avatars.com/api/?name=AI&background=6b21a8&color=fff&rounded=true" class="w-10 h-10 mr-3 shadow-md border border-purple-500"><div class="bg-gray-700 text-gray-400 rounded-2xl rounded-tl-none px-5 py-4 flex space-x-2 border border-gray-600 shadow-md"><div class="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div><div class="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div><div class="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div></div></div></div>`;
+            document.getElementById('aiSohbetAlani').insertAdjacentHTML('beforeend', html);
+            return id;
+        }
+
+        function enAltaKaydir() { const s = document.getElementById('aiSohbetAlani'); s.scrollTop = s.scrollHeight; }
+        document.getElementById('aiMesajKutusu').addEventListener('keypress', (e) => { if (e.key === 'Enter') aiSor(); });
+    </script>
+</body>
+</html>

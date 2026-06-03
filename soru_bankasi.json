@@ -1,0 +1,35 @@
+[
+    {
+        "parca_no": 1,
+        "ozet": "Yazılım, bir bilgisayar sisteminde donanımı kontrol etmek ve belirli görevleri gerçekleştirmek için kullanılan komutlar, programlama dilleri ve belgelerin tamamını ifade eder. Yazılımın temel amacı, bilgisayara nasıl çalışması gerektiğini söyleyen talimatlar ve verilerden oluşur. Yazılım, veri veya programlama alanında çalışan uygulamalara, komut dosyalarına ve programlama için kullanılan bir kavramdır.",
+        "soru_metni": "Yazılım mühendisliği dersinde tanımlandığı şekliyle yazılımın temel amacı nedir?",
+        "A": "Bilgisayarların donanımını daha hızlı çalıştırmaktır.",
+        "B": "Bilgisayarlarda belirli görevleri yerine getirmek için talimatlar ve veriler sunmaktır.",
+        "C": "Sadece veri işleme işlemlerine odaklanmaktır.",
+        "D": "Bilgisayarların donanımının üretim süreçlerini yönetmektir.",
+        "dogru_cevap": "B",
+        "aciklama": "Ders notunda yazılımın tanımı, 'bilgisayara nasıl çalışacağını söyleyen komutlar ve veriler bütünüdür' olarak belirtilmektedir. Bu, yazılımın temel amacını doğru bir şekilde yansıtmaktadır."
+    },
+    {
+        "parca_no": 2,
+        "ozet": "Yazılım, hem bir ürün hem de bir araç olarak tanımlanır. Fiziksel bir ürün olmadığı için zamanla güncelliğini yitirebilir ve yaşam döngüsü boyunca değişikliklere uğrar. Bu yaşam döngüsü, yazılımın fikir aşamasından kullanım dışı kalmasına kadar olan süreyi kapsar.",
+        "soru_metni": "Yazılım Mühendisliği terimi ilk olarak hangi yılda ve nerede gündeme gelmiştir?",
+        "A": "1978 yılında ABD'de düzenlenen bir konferansta",
+        "B": "1968 yılında Almanya'da düzenlenen NATO Yazılım Mühendisliği konferansında",
+        "C": "2000 yılında Japonya'da düzenlenen bir uluslararası etkinlikle",
+        "D": "1985 yılında İngiltere'de yapılan bir çalışmada",
+        "dogru_cevap": "B",
+        "aciklama": "Metinde, 'Yazılım Mühendisliği terimi ilk kez 1968 yılında Almanya’da düzenlenen NATO Yazılım Mühendisliği konferansında gündeme gelmiştir' ifadesiyle bu cevap doğrulanmıştır."
+    },
+    {
+        "parca_no": 1,
+        "ozet": "Yazılım Mühendisliği terimi 1968'de NATO konferansında ortaya çıkmıştır. Bu konferans Almanya'da yapılmıştır. Terimin ortaya çıkışı, yazılım mühendisliği alanındaki ilk resmi tartışmaların başlangıcı olarak kabul edilir.",
+        "soru_metni": "Yazılım Mühendisliği teriminin ilk kullanımıyla ilgili temel bilgi nedir?",
+        "A": "Yazılım Mühendisliği terimi, 1970'li yıllarda ABD'de yaygın olarak kullanılmıştır.",
+        "B": "Yazılım Mühendisliği terimi, 1968'de Almanya'da düzenlenen NATO konferansında ilk kez kullanılmıştır.",
+        "C": "Yazılım Mühendisliği terimi, bilgisayar bilimleri alanında 1980'lerde ortaya çıkmıştır.",
+        "D": "Yazılım Mühendisliği terimi, sadece akademik çevrelerde 1990'larda kullanılmıştır.",
+        "dogru_cevap": "B",
+        "aciklama": "Metne göre, Yazılım Mühendisliği terimi ilk kez 1968'de Almanya'da düzenlenen NATO konferansında kullanılmıştır."
+    }
+]

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sınav Uygulanıyor - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .soru-konteynir { max-width: 800px; margin: 50px auto; font-family: sans-serif; }
+        .soru-kart { background: #1e1e1e; padding: 30px; border-radius: 20px; border: 1px solid #333; margin-bottom: 20px; display: none; }
+        .soru-kart.active { display: block; }
+        .soru-metni { background: #252525; padding: 20px; border-radius: 12px; border-left: 5px solid #bb86fc; margin: 20px 0; font-size: 18px; line-height: 1.6; color: #e0e0e0; font-weight: bold; }
+        .secenek { display: block; width: 100%; padding: 15px 20px; background: #222; border: 1px solid #444; color: #fff; margin: 10px 0; border-radius: 10px; cursor: pointer; text-align: left; transition: 0.3s; font-size: 16px; white-space: normal; line-height: 1.4; }
+        .secenek:hover:not(:disabled) { border-color: #bb86fc; background: #2a2a2a; }
+        .dogru { background: #27ae60 !important; border-color: #2ecc71 !important; color: white !important;}
+        .yanlis { background: #c0392b !important; border-color: #e74c3c !important; color: white !important;}
+        .progress-bar { width: 100%; height: 8px; background: #333; border-radius: 4px; margin-bottom: 30px; }
+        .progress-fill { height: 100%; background: #bb86fc; width: 0%; transition: 0.4s; border-radius: 4px; }
+        .feedback { margin-top: 15px; display: none; font-weight: bold; padding: 15px; border-radius: 8px; text-align: center; font-size: 17px; }
+        .btn-bitir-her-zaman { background: #e74c3c; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-left: 10px; }
+        .btn-bitir-her-zaman:hover { background: #c0392b; transform: scale(1.05); }
+    </style>
+</head>
+<body style="background: #121212; color: white;">
+    <div class="soru-konteynir">
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+        <form id="quiz-form">
+            {% for soru in sorular %}
+            <div class="soru-kart" id="soru-{{ loop.index0 }}">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 style="color: #bb86fc;">Soru {{ loop.index }} / {{ sorular|length }}</h3>
+                    <label style="cursor: pointer; color: #aaa; font-size: 13px;">
+                        <input type="checkbox" class="bank-check" onchange="bankayaGonder(this, '{{ soru[2] }}')"> 📥 Soru Bankasına Ekle
+                    </label>
+                </div>
+
+                <div class="soru-metni">
+                    {% set parcalar = soru[1].split('CEVAP:') %}
+                    {{ parcalar[0].replace('SORU:', '').strip() }}
+                </div>
+
+                <div class="gizli-cevap" style="display: none;">
+                    {% if parcalar|length > 1 %}
+                        {{ parcalar[1].split('OZET:')[0].strip() }}
+                    {% else %}
+                        B
+                    {% endif %}
+                </div>
+                
+                <div class="secenekler-grubu">
+                    <button type="button" class="secenek" onclick="cevapKontrol(this, 'A')">A Seçeneği</button>
+                    <button type="button" class="secenek" onclick="cevapKontrol(this, 'B')">B Seçeneği</button>
+                    <button type="button" class="secenek" onclick="cevapKontrol(this, 'C')">C Seçeneği</button>
+                    <button type="button" class="secenek" onclick="cevapKontrol(this, 'D')">D Seçeneği</button>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            {% endfor %}
+        </form>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <button class="btn-secondary" id="prev-btn" onclick="degistir(-1)" style="display: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; background: #333; color: white; border: none;"> Önceki </button>
+            
+            <div style="display: flex; justify-content: flex-end; width: 100%;">
+                <button class="btn-primary" id="next-btn" onclick="degistir(1)" style="padding: 12px 20px; background: #bb86fc; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: black;"> Sıradaki Soru </button>
+                <button class="btn-bitir-her-zaman" onclick="sinaviErkenBitir()">Sınavı Bitir</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSoru = 0;
+        const toplamSoru = Number("{{ sorular|length if sorular else 0 }}");
+        const icerikId = Number("{{ icerik_id if icerik_id else 0 }}");
+        const baslik = "{{ baslik if baslik else 'Sinav' }}";
+        let dogruSayisi = 0;
+        let yanlisSayisi = 0;
+
+        function sorulariDuzenle() {
+            document.querySelectorAll('.soru-kart').forEach(kart => {
+                let div = kart.querySelector('.soru-metni');
+                let metin = div.innerText.replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim();
+                let butonlar = kart.querySelectorAll('.secenek');
+
+                let posA = metin.search(/(?:^|\s)A[\)\.\-]/i);
+                let posB = metin.search(/(?:^|\s)B[\)\.\-]/i);
+                let posC = metin.search(/(?:^|\s)C[\)\.\-]/i);
+                let posD = metin.search(/(?:^|\s)D[\)\.\-]/i);
+
+                if (posA !== -1 && posB !== -1) {
+                    let soruKismi = metin.substring(0, posA).trim();
+                    div.innerText = soruKismi;
+                    let secA = metin.substring(posA + 2, posB).trim().replace(/^[\)\.\-\s]+/, '');
+                    butonlar[0].innerText = "A) " + secA.split(/(?:^|\s)[B-D][\)\.\-]/i)[0];
+
+                    if (posC !== -1 && posD !== -1) {
+                        let secB = metin.substring(posB + 2, posC).trim().replace(/^[\)\.\-\s]+/, '');
+                        let secC = metin.substring(posC + 2, posD).trim().replace(/^[\)\.\-\s]+/, '');
+                        let secD = metin.substring(posD + 2).trim().replace(/^[\)\.\-\s]+/, '');
+                        butonlar[1].innerText = "B) " + secB.split(/(?:^|\s)[C-D][\)\.\-]/i)[0];
+                        butonlar[2].innerText = "C) " + secC.split(/(?:^|\s)D[\)\.\-]/i)[0];
+                        butonlar[3].innerText = "D) " + secD;
+                    } else {
+                        let secB = metin.substring(posB + 2).trim().replace(/^[\)\.\-\s]+/, '');
+                        butonlar[1].innerText = "B) " + secB;
+                        butonlar[2].style.display = 'none';
+                        butonlar[3].style.display = 'none';
+                    }
+                } else {
+                    div.innerHTML = metin + "<br><br><span style='color:#bb86fc; font-size:14px;'>⚠️ Klasik Soru Modu.</span>";
+                    butonlar[0].innerText = "⏩ Soruyu Geç";
+                    butonlar[0].setAttribute('onclick', "cevapKontrol(this, 'GEC')"); 
+                    butonlar[1].style.display = 'none';
+                    butonlar[2].style.display = 'none';
+                    butonlar[3].style.display = 'none';
+                }
+            });
+        }
+
+        function goster(n) {
+            const kartlar = document.querySelectorAll('.soru-kart');
+            if (kartlar.length === 0) return;
+            kartlar.forEach(k => k.classList.remove('active'));
+            kartlar[n].classList.add('active');
+            document.getElementById('prev-btn').style.display = n === 0 ? 'none' : 'inline-block';
+            document.getElementById('next-btn').style.display = n === toplamSoru - 1 ? 'none' : 'inline-block';
+            const progress = ((n + 1) / toplamSoru) * 100;
+            document.getElementById('progress').style.width = progress + "%";
+        }
+
+        function degistir(n) { currentSoru += n; goster(currentSoru); }
+
+        function cevapKontrol(btn, secim) {
+            const card = btn.closest('.soru-kart');
+            const feedback = card.querySelector('.feedback');
+            const dogruCevap = card.querySelector('.gizli-cevap').innerText.trim().toUpperCase();
+            const buttons = card.querySelectorAll('.secenek');
+            buttons.forEach(b => b.disabled = true);
+            if (secim === 'GEC' || dogruCevap.includes(secim)) {
+                btn.classList.add('dogru');
+                feedback.innerText = "✅ DOĞRU!";
+                feedback.style.background = "rgba(39, 174, 96, 0.2)";
+                feedback.style.color = "#2ecc71";
+                dogruSayisi++;
+            } else {
+                btn.classList.add('yanlis');
+                feedback.innerText = "❌ YANLIŞ! CEVAP: " + dogruCevap;
+                feedback.style.background = "rgba(192, 57, 43, 0.2)";
+                feedback.style.color = "#e74c3c";
+                yanlisSayisi++;
+            }
+            feedback.style.display = "block";
+        }
+
+        async function sinaviErkenBitir() {
+            const toplamCozulen = dogruSayisi + yanlisSayisi;
+            const basari = toplamCozulen === 0 ? 0 : (dogruSayisi / toplamCozulen) * 100;
+            
+            if(confirm("Sınavı bitirip sonuçları kaydetmek istiyor musunuz?")) {
+                const formData = new FormData();
+                formData.append('icerik_id', icerikId);
+                formData.append('baslik', baslik);
+                formData.append('dogru', dogruSayisi);
+                formData.append('yanlis', yanlisSayisi);
+                formData.append('basari', basari.toFixed(2));
+
+                const response = await fetch('/sinav-kaydet', { method: 'POST', body: formData });
+                if(response.ok) { 
+                    // 🔥 Burası güncellendi: Artık direkt ana sayfaya dönüyor!
+                    window.location.href = "/index"; 
+                }
+            }
+        }
+
+        async function bankayaGonder(checkbox, soruId) {
+            const formData = new FormData();
+            formData.append('soru_id', soruId);
+            formData.append('durum', checkbox.checked ? 'True' : 'False'); 
+            await fetch('/bankaya-isle', { method: 'POST', body: formData });
+        }
+
+        window.onload = function() {
+            sorulariDuzenle(); 
+            if (toplamSoru > 0) goster(0);
+        };
+    </script>
+</body>
+</html>

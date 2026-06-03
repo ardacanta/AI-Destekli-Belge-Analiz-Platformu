@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geçmiş Özetler - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dokuman-blogu {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        /* Süper/Final özet alanının çerçevesi orta alana uyumlu turuncu yapıldı */
+        .super-ozet-alani {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            border: 2px solid #ff6600;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .super-ozet-metni { color: #f0f0f0; line-height: 1.8; font-size: 15px; white-space: pre-wrap; }
+        
+        /* Buton Grubu Kapsayıcısı */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Bilgi Kartları Butonu - Canlı Turuncu Tasarım */
+        .btn-flashcards {
+            background: linear-gradient(135deg, #ff9900, #ff4500);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.2);
+        }
+        .btn-flashcards:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(255, 102, 0, 0.3);
+        }
+
+        /* Paylaş butonu orijinal mor/turkuaz çizgide korundu */
+        .btn-modern-share {
+            background: rgba(3, 218, 198, 0.1);
+            border: 1px solid #03dac6;
+            color: #03dac6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .btn-modern-share:hover {
+            background: #03dac6;
+            color: #000;
+            box-shadow: 0 0 10px rgba(3, 218, 198, 0.3);
+        }
+        
+        .dokuman-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+        /* Doküman başlığının sol çizgisi turuncu yapıldı */
+        .dokuman-baslik-ayrac { 
+            color: #fff; 
+            border-left: 4px solid #ff6600; 
+            padding-left: 15px; 
+            font-size: 18px;
+            margin: 0;
+            flex: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background-color: #1e1e1e;
+            margin: 10% auto;
+            padding: 25px;
+            border: 1px solid #03dac6;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 450px;
+        }
+        .modal-textarea {
+            width: 100%; height: 100px; background: #2c2c2c; border: 1px solid #444;
+            border-radius: 10px; color: white; padding: 12px; margin-bottom: 20px;
+            box-sizing: border-box; resize: none; font-family: inherit;
+        }
+        .modal-footer { display: flex; gap: 12px; justify-content: flex-end; }
+        .btn-modal { padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; }
+
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i>Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-bookmark"></i>Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler" class="active"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <h2 style="margin-bottom: 30px; color: #fff;">📂 Kayıtlı Analizlerim</h2>
+            
+            {% if ozetler %}
+                {% for ozet in ozetler %}
+                <div class="dokuman-blogu">
+                    <div class="dokuman-header">
+                        <h3 class="dokuman-baslik-ayrac">{{ ozet.baslik }}</h3>
+                        <small style="color: #666;">{{ ozet.tarih }}</small>
+                    </div>
+
+                    <div class="super-ozet-alani">
+                        <div class="super-ozet-metni">{{ ozet.final_ozet }}</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="/bilgi-kartlari?dokuman_id={{ ozet.dokuman_id }}" class="btn-flashcards">
+                            <i class="fa-solid fa-clone"></i> Bilgi Kartlarım
+                        </a>
+                        
+                        <button class="btn-modern-share" onclick="modalAcOzet('{{ ozet.dokuman_id }}', '{{ ozet.baslik }}')">
+                            <i class="fa-solid fa-share-nodes"></i> PAYLAŞ
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="text-align: center; padding: 100px 0; color: #666;">
+                    <div style="font-size: 50px; margin-bottom: 20px;">📝</div>
+                    <p>Henüz işlenmiş bir özet bulunmuyor. <br> Dosya yükleme sayfasından ilk dökümanını analiz edebilirsin.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div id="shareModalOzet" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #03dac6; margin-bottom: 10px;">🚀 Özeti Paylaş</h3>
+            <p id="paylasilanBaslikOzet" style="color: #888; font-size: 13px; margin-bottom: 15px;"></p>
+            <textarea id="paylasimAciklamaOzet" class="modal-textarea" placeholder="Bu özet hakkında bir şeyler yaz..."></textarea>
+            <div class="modal-footer">
+                <button onclick="modalKapatOzet()" class="btn-modal" style="background: #333; color: white;">İptal</button>
+                <button id="btnPaylasOzet" class="btn-modal" style="background: #03dac6; color: black;">Paylaş</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let seciliOzetId = null;
+        function modalAcOzet(id, baslik) {
+            seciliOzetId = id;
+            document.getElementById('paylasilanBaslikOzet').innerText = "Kaynak: " + baslik;
+            document.getElementById('shareModalOzet').style.display = "block";
+        }
+        function modalKapatOzet() {
+            document.getElementById('shareModalOzet').style.display = "none";
+            document.getElementById('paylasimAciklamaOzet').value = "";
+        }
+        document.getElementById('btnPaylasOzet').onclick = async function() {
+            const aciklama = document.getElementById('paylasimAciklamaOzet').value;
+            const formData = new FormData();
+            formData.append('tip', 'ozet');
+            formData.append('ref_id', seciliOzetId);
+            formData.append('aciklama', aciklama || "Harika bir ders özeti çıkardım!");
+            const response = await fetch('/paylas-yap', { method: 'POST', body: formData });
+            if (response.ok) { modalKapatOzet(); window.location.href = "/sosyal"; }
+        };
+    </script>
+</body>
+</html>

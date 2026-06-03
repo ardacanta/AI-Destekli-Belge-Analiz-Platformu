@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İçerik Oluştur - AI Soru Bankası</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Orta kısımdaki yükleme yükleniyor animasyonu turuncu yapıldı */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 102, 0, 0.1);
+            border-left-color: #ff6600;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index" class="active"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i>Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-graduation-cap"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="header-card" style="background: linear-gradient(135deg, #ff9900, #ff4500); margin-bottom: 30px;">
+                <h1>Ders Notunu Yükle, Soruları Al</h1>
+                <p>Yapay zeka notlarını analiz eder, özet çıkarır ve senin için sınav formatında sorular hazırlar.</p>
+                <small>Desteklenen formatlar: PDF, DOCX, TXT</small>
+            </div>
+
+            <div class="upload-section" id="drop-zone">
+                <form id="upload-form">
+                    <div class="file-upload-wrapper">
+                        <input type="file" name="file" id="pdf-file" accept=".pdf,.docx,.txt" hidden required>
+                        <div class="upload-icon" style="color: #ff6600;">📁</div>
+                        <h3 id="file-name-display">Dosyayı Buraya Sürükle</h3>
+                        <p>veya</p>
+                        <label for="pdf-file" class="select-button" style="background-color: #ff6600;">Dosya Seç</label>
+                        
+                        <div id="loading-area" style="display: none; margin-top: 20px;">
+                            <div class="spinner"></div>
+                            <p style="color: #ff6600; font-weight: bold; margin-top: 15px;">🤖 Yapay Zeka Notlarını Analiz Ediyor...</p>
+                        </div>
+
+                        <div class="submit-area">
+                            <button type="submit" class="btn-primary" id="submit-btn" style="display: none; background-color: #ff6600;">
+                                ✨ Yapay Zekayı Çalıştır
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div id="success-panel" style="display: none; background: #1e1e1e; padding: 40px; border-radius: 20px; text-align: center; border: 2px solid #ff6600; margin-top: 20px; animation: slideUp 0.5s ease;">
+                <div style="font-size: 60px; margin-bottom: 20px;">🚀</div>
+                <h2 style="color: #fff; margin-bottom: 10px;">PDF Analizi Tamamlandı!</h2>
+                <p style="color: #aaa; margin-bottom: 30px;">Notlarından sana özel taptaze bir sınav hazırladım.</p>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <a id="btn-sinavi-baslat" href="#" style="text-decoration: none; background: #ff6600; color: #fff; padding: 12px 25px; border-radius: 10px; font-weight: bold; font-size: 16px; transition: 0.3s;">✍️ Sınava Başla</a>
+                    <button onclick="location.reload()" style="background: #333; color: #fff; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-weight: bold;">❌ İptal</button>
+                </div>
+            </div>
+
+            <div id="results" class="results-area"></div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('pdf-file');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const submitBtn = document.getElementById('submit-btn');
+        const loadingArea = document.getElementById('loading-area');
+        const uploadForm = document.getElementById('upload-form');
+        const successPanel = document.getElementById('success-panel');
+        const uploadSection = document.querySelector('.upload-section');
+
+        fileInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                fileNameDisplay.innerText = "Seçilen: " + this.files[0].name;
+                submitBtn.style.display = 'inline-block';
+            }
+        });
+
+        uploadForm.onsubmit = async function(e) {
+            e.preventDefault();
+            submitBtn.style.display = 'none';
+            loadingArea.style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                
+                console.log("Sunucudan Gelen Yanıt:", result);
+
+                if (result.status === 'ok') {
+                    const icerikId = result.dokuman_id || result.id || result.icerik_id; 
+
+                    if (icerikId) {
+                        const baslatBtn = document.getElementById('btn-sinavi-baslat');
+                        baslatBtn.href = `/sinav-baslat?icerik_id=${icerikId}`;
+
+                        uploadSection.style.display = 'none';
+                        loadingArea.style.display = 'none';
+                        successPanel.style.display = 'block';
+                    } else {
+                        console.error("Hata: Yanıtta geçerli bir ID bulunamadı!", result);
+                        alert("Sınav oluşturuldu ancak ID alınamadı. Lütfen sayfayı yenileyip tekrar deneyin.");
+                        location.reload();
+                    }
+                } else {
+                    alert("Hata: " + result.message);
+                    loadingArea.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                }
+            } catch (error) {
+                console.error("Bağlantı Hatası:", error);
+                alert("Sistem hatası oluştu! Sunucu cevap vermiyor olabilir.");
+                loadingArea.style.display = 'none';
+                submitBtn.style.display = 'inline-block';
+            }
+        };
+    </script>
+</body>
+</html>

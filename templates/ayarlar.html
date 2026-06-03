@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayarlar - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .settings-card {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .profile-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid #03dac6;
+            object-fit: cover;
+            background: #2c2c2c;
+        }
+        .upload-label {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #03dac6;
+            color: #000;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            border: 3px solid #1e1e1e;
+            transition: 0.3s;
+        }
+        .upload-label:hover {
+            transform: scale(1.1);
+            background: #fff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #2c2c2c;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+        }
+        .form-group input:focus {
+            border-color: #03dac6;
+            outline: none;
+        }
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            background: #03dac6;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .save-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            background: rgba(3, 218, 198, 0.1);
+            color: #03dac6;
+            font-size: 12px;
+        }
+        .alert {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .alert-success { background: rgba(3, 218, 198, 0.2); color: #03dac6; border: 1px solid #03dac6; }
+
+        /* Sidebar ikon uyumu */
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[2] if user[2] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa</a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i>Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i> Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-bookmark"></i> Kayıtlı içerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                  <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar" class="active"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+        <div class="content">
+            <h2 style="margin-bottom: 30px;">⚙️ Profil Ayarları</h2>
+
+            {% if request.query_params.get('success') %}
+                <div class="alert alert-success">✅ Bilgileriniz başarıyla güncellendi.</div>
+            {% endif %}
+            
+            <div class="settings-card">
+                <form action="/profil-guncelle" method="post" enctype="multipart/form-data">
+                    <div class="profile-section">
+                        <div class="profile-img-container">
+                            <img src="/static/{{ user[2] if user[2] else 'default_user.png' }}" class="profile-img" id="onizleme" alt="Profil">
+                            
+                            <label for="foto-input" class="upload-label" title="Fotoğraf Değiştir">
+                                <i class="fa-solid fa-camera"></i>
+                            </label>
+                            <input type="file" id="foto-input" name="profil_foto" style="display: none;" accept="image/*" 
+                                   onchange="document.getElementById('onizleme').src = window.URL.createObjectURL(this.files[0])">
+                        </div>
+                        <h3>{{ user[0] }}</h3>
+                        <span class="status-badge">Akademik Kullanıcı</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ad Soyad</label>
+                        <input type="text" name="ad_soyad" value="{{ user[0] }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>E-posta Adresi</label>
+                        <input type="email" name="email" value="{{ user[1] }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Yeni Şifre (Değiştirmek istemiyorsanız boş bırakın)</label>
+                        <input type="password" name="yeni_sifre" placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="save-btn">Değişiklikleri Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

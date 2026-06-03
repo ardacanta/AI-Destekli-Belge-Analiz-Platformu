@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soru Bankam - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .question-card { background: #1e1e1e; padding: 25px; border-radius: 15px; border: 1px solid #333; margin-bottom: 20px; position: relative; transition: 0.3s; }
+        .question-card:hover { border-color: #bb86fc; box-shadow: 0 5px 15px rgba(187, 134, 252, 0.1); }
+        .soru-koku { font-size: 18px; line-height: 1.6; color: #fff; font-weight: 500; margin-bottom: 15px; }
+        .banka-secenek { padding: 12px 15px; background: #2a2a2a; border: 1px solid #444; color: #ddd; margin-bottom: 8px; border-radius: 8px; font-size: 15px; }
+        
+        .btn-aciklama-toggle { background: transparent; border: 1px solid #bb86fc; color: #bb86fc; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 10px; transition: 0.3s; }
+        .btn-aciklama-toggle:hover { background: #bb86fc; color: #000; }
+        
+        .aciklama-panel { display: none; margin-top: 15px; padding: 15px; background: rgba(3, 218, 198, 0.05); border-left: 4px solid #03dac6; border-radius: 0 8px 8px 0; animation: fadeIn 0.3s; }
+        .dogru-harf-rozet { background: #03dac6; color: #000; padding: 3px 8px; border-radius: 4px; font-weight: bold; margin-right: 10px; }
+        
+        /* DEĞİŞEN KISIM: Turuncu üstünde net okunması için buton görünümü güçlendirildi */
+        .btn-pdf-small {
+            padding: 8px 18px;
+            background: #ffffff;
+            color: #222222;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+        .btn-pdf-small:hover { 
+            background: #f0f0f0; 
+            transform: scale(1.05);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media print {
+            .sidebar, .btn-aciklama-toggle, .btn-pdf-small, .logout, hr, button[title="Bankadan Kaldır"] { display: none !important; }
+            .main-container { display: block; }
+            .content { margin-left: 0; padding: 0; }
+            .question-card { border: 1px solid #ccc; page-break-inside: avoid; color: #000 !important; background: #fff !important; }
+            .soru-koku, .banka-secenek { color: #000 !important; background: #f9f9f9 !important; border-color: #eee !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i>Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-bookmark"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                  <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi" class="active"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: linear-gradient(135deg, #ff9900, #ff4500);" class="header-card">
+                <div>
+                    <h1 style="color: #fff; margin: 0; font-size: 24px;">📚 Soru Bankam</h1>
+                    <p style="color: #fff; opacity: 0.9; margin-top: 5px; font-size: 14px;">Kaydettiğin tüm kritik sorular burada toplanır.</p>
+                </div>
+                <button onclick="window.print()" class="btn-pdf-small">
+                    <i class="fa-solid fa-file-pdf"></i> PDF Çıktı
+                </button>
+            </div>
+
+            <div class="questions-list">
+                {% for soru in sorular %}
+                <div class="question-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <span style="background: rgba(187, 134, 252, 0.15); color: #bb86fc; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; border: 1px solid #bb86fc;">
+                            <i class="fa-solid fa-folder"></i> Kaynak: {{ soru[0] }} 
+                        </span>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="color: #666; font-size: 12px;"><i class="fa-regular fa-calendar"></i> {{ soru[2] }}</span>
+                            <button style="background: none; border: none; color: #ff4444; cursor: pointer; font-size: 18px;" title="Bankadan Kaldır"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="ham-metin" style="display: none;">{{ soru[1] }}</div>
+                    
+                    <div class="soru-gorsel-alani">
+                        <div class="soru-koku">Yükleniyor...</div>
+                        <div class="secenekler-kapsayici"></div>
+                    </div>
+
+                    <button class="btn-aciklama-toggle" onclick="toggleAciklama(this)">💡 Çözümü Gör</button>
+                    <div class="aciklama-panel">
+                        <div style="margin-bottom: 10px;">
+                            <span class="dogru-harf-rozet">Doğru Cevap: <span class="dogru-cevap-harf"></span></span>
+                        </div>
+                        <div class="cozum-metni" style="color: #ccc; line-height: 1.5;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                {% if not sorular %}
+                <div style="text-align: center; padding: 100px 0; color: #666;">
+                    <div style="font-size: 50px; margin-bottom: 20px;">🏜️</div>
+                    <p>Soru bankan henüz boş. <br> Sınav çözerken beğendiğin soruları buraya toplayabilirsin.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.question-card').forEach(kart => {
+                const rawText = kart.querySelector('.ham-metin').innerText.trim();
+
+                let cevapMetni = "Belirtilmemiş";
+                let ozetMetni = "Yapay zeka bu soru için detaylı bir açıklama üretmedi.";
+                let soruKismi = rawText;
+
+                if (rawText.includes("CEVAP:")) {
+                    const parts = rawText.split("CEVAP:");
+                    soruKismi = parts[0].replace("SORU:", "").trim();
+                    const cevapOzet = parts[1];
+
+                    if (cevapOzet.includes("OZET:")) {
+                        const coParts = cevapOzet.split("OZET:");
+                        cevapMetni = coParts[0].trim();
+                        ozetMetni = coParts[1].trim();
+                    } else {
+                        cevapMetni = cevapOzet.trim();
+                    }
+                }
+
+                let matchA = soruKismi.match(/(?:^|\s)A[\)\.]\s/);
+                let matchB = soruKismi.match(/(?:^|\s)B[\)\.]\s/);
+                let matchC = soruKismi.match(/(?:^|\s)C[\)\.]\s/);
+                let matchD = soruKismi.match(/(?:^|\s)D[\)\.]\s/);
+
+                if (matchA && matchB && matchC && matchD) {
+                    kart.querySelector('.soru-koku').innerText = soruKismi.substring(0, matchA.index).trim();
+                    let optionsHTML = `
+                        <div class="banka-secenek">${soruKismi.substring(matchA.index, matchB.index).trim()}</div>
+                        <div class="banka-secenek">${soruKismi.substring(matchB.index, matchC.index).trim()}</div>
+                        <div class="banka-secenek">${soruKismi.substring(matchC.index, matchD.index).trim()}</div>
+                        <div class="banka-secenek">${soruKismi.substring(matchD.index).trim()}</div>
+                    `;
+                    kart.querySelector('.secenekler-kapsayici').innerHTML = optionsHTML;
+                } else {
+                    kart.querySelector('.soru-koku').innerText = soruKismi;
+                }
+                kart.querySelector('.dogru-cevap-harf').innerText = cevapMetni;
+                kart.querySelector('.cozum-metni').innerText = ozetMetni;
+            });
+        });
+
+        function toggleAciklama(btn) {
+            const panel = btn.nextElementSibling;
+            if (panel.style.display === "none" || panel.style.display === "") {
+                panel.style.display = "block";
+                btn.innerHTML = "👁️ Çözümü Gizle";
+            } else {
+                panel.style.display = "none";
+                btn.innerHTML = "💡 Çözümü Gör";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özet Detayı - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Kayıtlı analizlerim sayfasındaki modern blok yapısı */
+        .dokuman-blogu {
+            background: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Süper/Final özet alanının çerçevesi turuncu yapıldı */
+        .super-ozet-alani {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            border: 2px solid #ff6600;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .super-ozet-metni { color: #f0f0f0; line-height: 1.8; font-size: 15px; white-space: pre-wrap; }
+
+        .dokuman-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        /* Doküman başlığının sol çizgisi turuncu yapıldı */
+        .dokuman-baslik-ayrac { 
+            color: #fff; 
+            border-left: 4px solid #ff6600; 
+            padding-left: 15px; 
+            font-size: 18px;
+            margin: 0;
+            flex: 1;
+        }
+
+        .btn-donus-alani {
+            margin-top: 30px; 
+            text-align: center;
+        }
+
+        /* Akışa Geri Dön Butonu - Modern Tasarım */
+        .btn-akis-geri {
+            color: #fff; 
+            background: #222; 
+            text-decoration: none; 
+            padding: 12px 24px; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            font-weight: bold;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-akis-geri:hover {
+            background: #ff6600;
+            color: #000;
+            border-color: #ff6600;
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        nav a i { margin-right: 10px; width: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                <a href="/ai-hoca"><i class="fa-solid fa-brain"></i> Akıllı Asistan</a>
+                <a href="/kaydedilenler"><i class="fa-solid fa-bookmark"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler" class="active"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <h2 style="margin-bottom: 30px; color: #fff;">📝 Özet Paylaşım Detayı</h2>
+            
+            <div class="dokuman-blogu">
+                <div class="dokuman-header">
+                    <h3 class="dokuman-baslik-ayrac">{{ baslik }}</h3>
+                </div>
+
+                {% if genel_ozet %}
+                <div class="super-ozet-alani">
+                    <div class="super-ozet-metni">{{ genel_ozet }}</div>
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 40px 0; color: #666;">
+                    <p>Bu dokümana ait final özeti yüklenirken bir hata oluştu.</p>
+                </div>
+                {% endif %}
+                
+                <div class="btn-donus-alani">
+                    <a href="/sosyal" class="btn-akis-geri">
+                        <i class="fa-solid fa-arrow-left"></i> Akışa Geri Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

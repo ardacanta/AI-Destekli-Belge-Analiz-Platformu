@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Geçmişi - AI Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .pdf-card {
+            background: #1e1e1e; 
+            padding: 25px; 
+            text-align: center; 
+            border-radius: 15px; 
+            border: 1px solid #333; 
+            transition: all 0.3s ease; 
+            position: relative;
+        }
+        /* Hover durumundaki sınır çizgisi ve gölge efekti turuncu yapıldı */
+        .pdf-card:hover {
+            border-color: #ff6600;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.15);
+        }
+        /* İndirme butonu orta alana uyumlu turuncu gradyan yapıldı */
+        .btn-download {
+            text-decoration: none; 
+            display: inline-block; 
+            width: 80%; 
+            background: linear-gradient(135deg, #ff9900, #ff4500); 
+            color: white; 
+            padding: 10px; 
+            border-radius: 8px; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-download:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.5);
+        }
+        
+        /* Sidebar ikon uyumu */
+        nav a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="sidebar">
+            <div class="sidebar-logo" style="display: flex; align-items: center; gap: 12px; padding: 10px;">
+                <img src="/static/{{ user[1] if user[1] else 'default_user.png' }}" 
+                     style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #03dac6; object-fit: cover;">
+                <div class="user-info">
+                    <p style="margin: 0; line-height: 1.2;">Hoş geldin,</p>
+                    <strong style="color: #bb86fc; font-size: 1.1rem;">{{ user[0] }}</strong>
+                </div>
+            </div>
+            
+            <hr style="border: 0.5px solid #333; margin: 15px 0;">
+            
+            <nav>
+                <a href="/sosyal"><i class="fa-solid fa-house"></i> Ana Sayfa </a>
+                <a href="/index"><i class="fa-solid fa-wand-magic-sparkles"></i> Dosya yükleme</a>
+                
+                <a href="/ai-hoca" style="background: rgba(187, 134, 252, 0.1); border-left: 4px solid #bb86fc;">
+                    <i class="fa-solid fa-brain" style="color: #bb86fc;"></i>Akıllı Asistan
+                </a>
+
+                <a href="/kaydedilenler"><i class="fa-solid fa-bookmark"></i> Kayıtlı İçerikler</a> 
+                <a href="/sohbet"><i class="fa-solid fa-comments"></i> Sohbetler</a>
+                
+                <hr style="border: 0.5px solid #222; margin: 10px 0;">
+                
+                <a href="/sinavlar"><i class="fa-solid fa-file-signature"></i> Sınavlarım</a>
+                <a href="/gecmis-pdfler" class="active"><i class="fa-solid fa-folder-open"></i> Geçmiş PDF'ler</a>
+                <a href="/gecmis-ozetler"><i class="fa-solid fa-file-lines"></i> Geçmiş Özetler</a>
+                <a href="/bilgi-kartlari" id="menu-bilgi-kartlari"><i class="fa-solid fa-clone"></i> Bilgi Kartlarım</a>
+                <a href="/soru-bankasi"><i class="fa-solid fa-layer-group"></i> Soru Bankam</a>
+                <a href="/ayarlar"><i class="fa-solid fa-gear"></i> Ayarlar</a>
+                
+                <a href="/logout" class="logout" style="margin-top: 30px; color: #ff4444;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="header-card" style="background: linear-gradient(135deg, #ff9900, #ff4500); margin-bottom: 30px;">
+                <h1>📂 Yüklenen Dosyalarım</h1>
+                <p>Şimdiye kadar sisteme yüklediğin tüm ders notlarını buradan indirebilirsin.</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                
+                {% for pdf in pdfler %}
+                <div class="pdf-card">
+                    <div style="font-size: 50px; margin-bottom: 15px;">📕</div>
+                    <strong style="display: block; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff;" title="{{ pdf[0] }}">
+                        {{ pdf[0] }}
+                    </strong>
+                    <small style="color: #666; display: block; margin-bottom: 15px;">
+                        {{ pdf[1] }}
+                    </small>
+                    
+                    <a href="/{{ pdf[2] }}" download class="btn-download">
+                        📥 İndir
+                    </a>
+                </div>
+                {% endfor %}
+
+                {% if not pdfler %}
+                <div style="grid-column: 1 / -1; text-align: center; padding: 100px 0; color: #666;">
+                    <div style="font-size: 40px; margin-bottom: 20px;">Empty 📂</div>
+                    <p>Henüz hiç dosya yüklememişsin. <br> Ana sayfadan yeni bir not ekleyerek başlayabilirsin!</p>
+                    <a href="/index" style="color: #ff6600; text-decoration: none; margin-top: 15px; display: inline-block; font-weight: bold;">Hadi şimdi yükle →</a>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
